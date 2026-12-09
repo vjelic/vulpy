@@ -1,0 +1,54 @@
+name: glog-security-scan
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [glog-scan]
+
+permissions:
+  contents: write          # full mode commits glog-scan.sarif back
+  packages: read           # ghcr pulls of the scanner images
+  security-events: write   # SARIF upload to GitHub Security
+
+jobs:
+  glog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/local/lib/android /opt/ghc /opt/hostedtoolcache
+          sudo docker image prune -af >/dev/null || true
+
+      - name: Install dependencies (in-tree, for VEX reachability)
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip -q install -r requirements.txt || true
+
+      - name: Glog.AI full scan (SAST + SCA + SBOM/CBOM/VEX + supply-chain + remediation)
+        uses: glogai/glog-action@v1
+        with:
+          client: 'test'
+          env: 'dev'
+          on-prem-upload: 'true'
+          glog-token: ${{ secrets.GLOG_TOKEN }}
+          github-token: ${{ github.token }}
+          lang: 'python,secrets'
+          ignore: '__pycache__,payloads'
+          sbom: 'true'
+          cbom: 'true'
+          vex: 'true'
+          supply-chain: 'true'
+          remediate: 'true'
+          remediation-mode: 'patch'
+          remediate-min-severity: 'LOW'
+          remediate-max-findings: '5'
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: glog-output
+          include-hidden-files: true
+          path: .glog
