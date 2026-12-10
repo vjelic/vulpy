@@ -16,7 +16,7 @@ permissions:
 jobs:
   glog:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
 
@@ -49,8 +49,8 @@ jobs:
           max-issues: '10'
           remediate: 'true'
           remediation-mode: 'local'
+          remediate-deps: 'true'
           remediate-min-severity: 'LOW'
-          remediate-max-findings: '5'
 
       - name: Open remediation pull request
         env:
@@ -127,7 +127,12 @@ jobs:
           git add -A --ignore-errors . 2>/dev/null || true
           sanitize
           if ! git diff --cached --quiet; then
-            git commit -q -m "fix(security): remaining gate-verified remediation changes"
+            MANIFEST_RE='(package\.json|package-lock\.json|yarn\.lock|pnpm-lock\.yaml|requirements[^/]*\.txt|pyproject\.toml|Pipfile|pom\.xml|build\.gradle(\.kts)?|go\.mod|go\.sum|composer\.json|Gemfile\.lock)$'
+            if git diff --cached --name-only | grep -qvE "$MANIFEST_RE"; then
+              git commit -q -m "fix(security): remaining gate-verified remediation changes"
+            else
+              git commit -q -m "chore(deps): upgrade vulnerable libraries (per-finding verified)"
+            fi
           fi
           if [ "$(git rev-list --count "$BASE"..HEAD)" -eq 0 ]; then
             echo "No committable source fixes (only artifact churn); no PR to open."
@@ -136,12 +141,18 @@ jobs:
           fi
           git push origin "$BR"
           {
-            echo "## Glog.AI AI remediation"
-            echo
-            echo "Automated fixes from glogai/glog-action (mode: local, each fix verified by the remediation gate; gate-reverted fixes never enter this diff)."
-            echo
-            if [ -f .glog/glog-ai-remediation-report.md ]; then
-              cat .glog/glog-ai-remediation-report.md
+            if [ -s .glog/glog-pr-body.md ]; then
+              # Curated client-facing body rendered by the action from the
+              # scan artifacts (findings, library patches, VEX, supply chain).
+              cat .glog/glog-pr-body.md
+            else
+              echo "## Glog.AI security remediation"
+              echo
+              echo "Automated fixes from glogai/glog-action (mode: local; each fix verified, reverted fixes never enter this diff)."
+              echo
+              if [ -f .glog/glog-ai-remediation-report.md ]; then
+                cat .glog/glog-ai-remediation-report.md
+              fi
             fi
           } > /tmp/glog-pr-body.md
           gh pr create --base "$GITHUB_REF_NAME" --head "$BR" \
