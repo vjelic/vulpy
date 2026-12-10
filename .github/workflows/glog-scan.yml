@@ -1,14 +1,17 @@
 name: glog-security-scan
 
+# workflow_dispatch only: a push trigger would re-trigger this job on every
+# SARIF assessment commit it pushes itself (and twin runs would race the
+# SARIF commit push and fail the code-scanning upload).
 on:
   workflow_dispatch:
-  push:
-    branches: [glog-scan]
 
 permissions:
-  contents: write          # full mode commits glog-scan.sarif back
-  packages: read           # ghcr pulls of the scanner images
-  security-events: write   # SARIF upload to GitHub Security
+  contents: write           # full mode commits glog-scan.sarif back
+  packages: read            # ghcr pulls of the scanner images
+  security-events: write    # SARIF upload to GitHub Security
+  issues: write             # SAST findings as GitHub issues (issue: true)
+  pull-requests: write      # AI remediation PRs
 
 jobs:
   glog:
@@ -41,10 +44,41 @@ jobs:
           cbom: 'true'
           vex: 'true'
           supply-chain: 'true'
+          upload: 'true'
+          issue: 'true'
+          max-issues: '10'
           remediate: 'true'
-          remediation-mode: 'patch'
+          remediation-mode: 'local'
           remediate-min-severity: 'LOW'
           remediate-max-findings: '5'
+
+      - name: Open remediation pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain --untracked-files=no -- . ':(exclude).glog')" ]; then
+            echo "No AI fixes in the tree; no PR to open."
+            exit 0
+          fi
+          BR="glog/remediation-$(date +%Y%m%d-%H%M%S)"
+          git config user.name "glog-ai-bot"
+          git config user.email "glog-ai-bot@users.noreply.github.com"
+          git checkout -b "$BR"
+          git add -A --ignore-errors .
+          git commit -m "fix(security): AI-remediated findings from Glog.AI scan"
+          git push origin "$BR"
+          {
+            echo "## Glog.AI AI remediation"
+            echo
+            echo "Automated fixes from glogai/glog-action (mode: local, each fix verified by the remediation gate; gate-reverted fixes never enter this diff)."
+            echo
+            if [ -f .glog/glog-ai-remediation-report.md ]; then
+              cat .glog/glog-ai-remediation-report.md
+            fi
+          } > /tmp/glog-pr-body.md
+          gh pr create --base "$GITHUB_REF_NAME" --head "$BR" \
+            --title "Glog.AI security remediation ($GITHUB_REF_NAME)" \
+            --body-file /tmp/glog-pr-body.md
 
       - uses: actions/upload-artifact@v4
         if: always()
