@@ -16,7 +16,7 @@ permissions:
 jobs:
   glog:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
 
@@ -32,6 +32,10 @@ jobs:
 
       - name: Glog.AI full scan (SAST + SCA + SBOM/CBOM/VEX + supply-chain + remediation)
         uses: glogai/glog-action@v1
+        env:
+          # Fixing every finding means many triage calls; the fix phase is
+          # deliberately serial, so widen the (safe, read-only) triage pool.
+          GLOG_REMEDIATION_CONCURRENCY: '8'
         with:
           client: 'test'
           env: 'dev'
