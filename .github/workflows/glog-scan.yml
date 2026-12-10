@@ -1,14 +1,17 @@
 name: glog-security-scan
 
+# workflow_dispatch only: a push trigger would re-trigger this job on every
+# SARIF assessment commit it pushes itself (and twin runs would race the
+# SARIF commit push and fail the code-scanning upload).
 on:
   workflow_dispatch:
-  push:
-    branches: [glog-scan]
 
 permissions:
-  contents: write          # full mode commits glog-scan.sarif back
-  packages: read           # ghcr pulls of the scanner images
-  security-events: write   # SARIF upload to GitHub Security
+  contents: write           # full mode commits glog-scan.sarif back
+  packages: read            # ghcr pulls of the scanner images
+  security-events: write    # SARIF upload to GitHub Security
+  issues: write             # SAST findings as GitHub issues (issue: true)
+  pull-requests: write      # AI remediation PRs
 
 jobs:
   glog:
@@ -41,10 +44,109 @@ jobs:
           cbom: 'true'
           vex: 'true'
           supply-chain: 'true'
+          upload: 'true'
+          issue: 'true'
+          max-issues: '10'
           remediate: 'true'
-          remediation-mode: 'patch'
+          remediation-mode: 'local'
           remediate-min-severity: 'LOW'
           remediate-max-findings: '5'
+
+      - name: Open remediation pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Scan artifacts must never ride along in a remediation PR: any
+          # churn under .glog is unstaged before every commit below.
+          sanitize() { git restore --staged -- .glog 2>/dev/null || true; }
+          if [ -z "$(git status --porcelain | grep -v ' \.glog/' || true)" ]; then
+            echo "No AI fixes in the tree; no PR to open."
+            exit 0
+          fi
+          BR="glog/remediation-$(date +%Y%m%d-%H%M%S)"
+          BASE=$(git rev-parse HEAD)
+          git config user.name "glog-ai-bot"
+          git config user.email "glog-ai-bot@users.noreply.github.com"
+          git checkout -b "$BR"
+          # One commit per gate-verified edit group (an edit group is the
+          # atomic unit the remediation gate verified: one file plus the
+          # finding identities it resolves), driven by the progress log and
+          # the triaged SARIF fingerprints.
+          GLOG_FIXGROUPS=$(python3 - <<'PY'
+          import json, os, sys
+          try:
+              sarif = json.load(open('.glog/glog-ai-triaged.sarif'))
+          except Exception:
+              sarif = None
+          msgs = {}
+          if sarif:
+              for run in sarif.get('runs', []):
+                  for r in run.get('results', []):
+                      fp = (r.get('partialFingerprints') or {}).get('glog-pfp-ruleFileCode/v1')
+                      if fp:
+                          try:
+                              text = r['message']['text'].strip().replace('\n', ' ')
+                          except Exception:
+                              text = 'security finding'
+                          msgs[fp] = text[:110]
+          try:
+              lines = open('.glog/glog-ai-remediation-progress.jsonl').read().splitlines()
+          except Exception:
+              sys.exit(0)
+          for line in lines:
+              line = line.strip()
+              if not line:
+                  continue
+              try:
+                  e = json.loads(line)
+              except Exception:
+                  continue
+              if e.get('status') not in ('applied', 'fixed', 'ok'):
+                  continue
+              f = e.get('file')
+              if not f or not os.path.isfile(f):
+                  continue
+              outs = e.get('finding_outcomes') or {}
+              ids = [i for i, st in outs.items() if st in ('applied', 'fixed', 'ok')] or list(e.get('identities') or [])
+              texts = [msgs[i] for i in ids if i in msgs]
+              label = texts[0] if texts else ('security fixes in ' + f)
+              extra = '' if len(texts) < 2 else ' (+%d more)' % (len(texts) - 1)
+              print('%s\t%s%s' % (f, label, extra))
+          PY
+          )
+          while IFS=$'\t' read -r f ms; do
+            [ -n "$f" ] || continue
+            git add -- "$f" 2>/dev/null || continue
+            sanitize
+            git diff --cached --quiet && continue
+            git commit -q -m "fix(security): $ms" \
+              -m "File: $f - fix produced by glogai/glog-action AI remediation and verified by the remediation gate."
+          done <<< "$GLOG_FIXGROUPS"
+          # Any source change the progress log did not account for (new files,
+          # cross-file groups) still belongs in the PR - but never .glog.
+          git add -A --ignore-errors . 2>/dev/null || true
+          sanitize
+          if ! git diff --cached --quiet; then
+            git commit -q -m "fix(security): remaining gate-verified remediation changes"
+          fi
+          if [ "$(git rev-list --count "$BASE"..HEAD)" -eq 0 ]; then
+            echo "No committable source fixes (only artifact churn); no PR to open."
+            git checkout -q "$BASE" 2>/dev/null || true
+            exit 0
+          fi
+          git push origin "$BR"
+          {
+            echo "## Glog.AI AI remediation"
+            echo
+            echo "Automated fixes from glogai/glog-action (mode: local, each fix verified by the remediation gate; gate-reverted fixes never enter this diff)."
+            echo
+            if [ -f .glog/glog-ai-remediation-report.md ]; then
+              cat .glog/glog-ai-remediation-report.md
+            fi
+          } > /tmp/glog-pr-body.md
+          gh pr create --base "$GITHUB_REF_NAME" --head "$BR" \
+            --title "Glog.AI security remediation ($GITHUB_REF_NAME)" \
+            --body-file /tmp/glog-pr-body.md
 
       - uses: actions/upload-artifact@v4
         if: always()
