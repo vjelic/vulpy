@@ -4111,7 +4111,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "generic-api-key has detected secret for file good/libsession.py at commit ba07c189ba97d56cd64397fae11d96d707e9bcb9."
+            "text": "generic-api-key has detected secret for file good/libsession.py at commit e47b94c3c02fa7f3084e458b58f1e414cb3d40a9."
           },
           "locations": [
             {
@@ -4133,11 +4133,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-09T21:18:50Z",
-            "commitMessage": "[2026-12-09 21:18:50] Glog.AI assessment",
-            "author": "vjelic",
-            "commitSha": "ba07c189ba97d56cd64397fae11d96d707e9bcb9",
-            "email": "8202788+vjelic@users.noreply.github.com"
+            "date": "2026-12-10T11:09:09Z",
+            "commitMessage": "Full Glog.AI pipeline: SAST issues, remediation PRs, CBOM; ignore .glog",
+            "author": "glog-bot",
+            "commitSha": "e47b94c3c02fa7f3084e458b58f1e414cb3d40a9",
+            "email": "glog-bot@glog.ai"
           },
           "properties": {
             "glog-source-rule-id": "generic-api-key"
