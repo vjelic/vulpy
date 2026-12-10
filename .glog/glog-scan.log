@@ -1,2 +1,48 @@
-Jul 13, 2026 8:46:34 PM ai.glog.inventory.ComponentResolver resolve
-INFO: Resolved component_uuid=8b26a844-d416-4a23-9cc5-f9d0875eef68 status=pending is_new=false
+Dec 10, 2026 2:14:57 PM ai.glog.e.a a
+INFO: Resolved component_uuid=19f0e40b-53ae-42fb-91e7-4dc1a1f5804e status=approved is_new=false
+Dec 10, 2026 2:14:59 PM ai.glog.d.e a
+INFO: Glog: deduplicated findings for 'python': 0 same-scanner group(s) folding 0 finding(s), 0 cross-scanner group(s) folding 0 finding(s) (2 family candidate(s), 0 outside any resolvable function).
+Dec 10, 2026 2:14:59 PM ai.glog.d.e a
+WARNING: Failed to build CPG for language 'secrets'. Falling back to non-CPG triage for this language.
+java.lang.IllegalArgumentException: glog-graph: unsupported language 'secrets'
+	at ai.glog.b.b.a(SourceFile:207)
+	at ai.glog.b.a.a(SourceFile)
+	at ai.glog.d.e.a(SourceFile:296)
+	at ai.glog.GlogCommandLine.main(SourceFile:154)
+
+Dec 10, 2026 2:14:59 PM ai.glog.d.e a
+INFO: Glog: deduplicated findings for 'secrets': 0 same-scanner group(s) folding 0 finding(s), 0 cross-scanner group(s) folding 0 finding(s) (0 family candidate(s), 0 outside any resolvable function).
+Dec 10, 2026 2:15:09 PM ai.glog.d.c.a b
+WARNING: Failed to resolve internal rule id for secrets/generic-api-key. Falling back to source rule id.
+java.io.IOException: HTTP 400 for endpoint 'remediation/internal-rule-id'. Response: {"error":"Invalid request payload.","details":{"language":["language 'secrets' is not supported."]}}
+	at ai.glog.h.a.a(SourceFile:1107)
+	at ai.glog.h.a.a(SourceFile:905)
+	at ai.glog.h.a.a(SourceFile:851)
+	at ai.glog.d.a.a$a.a(SourceFile:432)
+	at ai.glog.d.a.a$a.c(SourceFile:422)
+	at ai.glog.d.a.a$a.b(SourceFile:361)
+	at ai.glog.d.a.a$a.d(SourceFile:339)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+
+Dec 10, 2026 2:15:09 PM ai.glog.d.c.a a
+SEVERE: No enum constant ai.glog.d.g.secrets
+java.lang.IllegalArgumentException: No enum constant ai.glog.d.g.secrets
+	at java.base/java.lang.Enum.valueOf(Enum.java:293)
+	at ai.glog.d.g.valueOf(SourceFile:3)
+	at ai.glog.d.c.a.a(SourceFile:1425)
+	at ai.glog.d.c.a.a(SourceFile:1334)
+	at ai.glog.d.c.a.a(SourceFile:1299)
+	at ai.glog.d.c.a.e(SourceFile:1285)
+	at ai.glog.d.c.a.b(SourceFile:361)
+	at ai.glog.d.c.a.a(SourceFile:173)
+	at ai.glog.d.c.a.a(SourceFile:160)
+	at ai.glog.d.c.a.call(SourceFile:53)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+
+Dec 10, 2026 2:15:09 PM ai.glog.plugins.python.resolve.Cwe639IdorResolver a
+INFO: Cwe639IdorResolver: judge marked finding at good/libuser.py as a false positive: The lookup is in a public login/authentication function where the supplied username is the credential being authenticated, not an authenticated user accessing another user's private record. It uses a parameterized query and only returns success/username after password verification, with no sensitive record disclosure, so the IDOR-style finding is not applicable.
