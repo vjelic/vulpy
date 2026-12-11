@@ -1,8 +1,13 @@
 import libuser
-import random
 import hashlib
+import re
+import secrets
+import tempfile
 
 from pathlib import Path
+
+USERNAME_RE = re.compile(r'^[a-zA-Z0-9_.-]+$')
+KEY_RE = re.compile(r'^[a-zA-Z0-9]+$')
 
 
 def keygen(username, password=None):
@@ -11,15 +16,18 @@ def keygen(username, password=None):
         if not libuser.login(username, password):
             return None
 
-    key = hashlib.sha256(str(random.getrandbits(2048)).encode()).hexdigest()
+    if not USERNAME_RE.fullmatch(username):
+        return None
 
-    for f in Path('/tmp/').glob('vulpy.apikey.' + username + '.*'):
-        print('removing', f)
-        f.unlink()
+    key = secrets.token_hex(32)
 
-    keyfile = '/tmp/vulpy.apikey.{}.{}'.format(username, key)
+    for f in Path(tempfile.gettempdir()).glob('vulpy.apikey.' + username + '.*'):
+        if f.is_file() and f.resolve().is_relative_to(Path(tempfile.gettempdir()).resolve()):
+            print('removing', f)
+            f.unlink()
 
-    Path(keyfile).touch()
+    keyfile = Path(tempfile.gettempdir()) / 'vulpy.apikey.{}.{}'.format(username, key)
+    keyfile.touch(mode=0o600)
 
     return key
 
@@ -30,8 +38,12 @@ def authenticate(request):
 
     key = request.headers['X-APIKEY']
 
-    for f in Path('/tmp/').glob('vulpy.apikey.*.' + key):
-        return f.name.split('.')[2]
+    if not key or not KEY_RE.fullmatch(key):
+        return None
+
+    for f in Path(tempfile.gettempdir()).glob('vulpy.apikey.*.' + key):
+        if f.is_file() and f.resolve().is_relative_to(Path(tempfile.gettempdir()).resolve()):
+            return f.name.split('.')[2]
 
     return None
 
