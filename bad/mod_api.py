@@ -12,7 +12,7 @@ key_schema = {
     "type" : "object",
     "required": [ "username", "password" ],
     "properties" : {
-        "username" : {"type" : "string"},
+        "username" : {"type" : "string", "pattern" : "^[A-Za-z0-9_.-]+$", "maxLength" : 64},
         "password" : {"type" : "string"},
     },
 }
@@ -59,7 +59,7 @@ def do_post_create():
     if not data['username']:
         return jsonify({'error': 'invalid authentication'}), 401
 
-    data.update(request.get_json())
+    data['text'] = request.get_json()['text']
 
     try:
         validate(data, post_schema)
