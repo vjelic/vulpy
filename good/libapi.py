@@ -1,4 +1,5 @@
 import libuser
+import os
 import random
 import hashlib
 import re
@@ -7,8 +8,14 @@ from time import time
 
 from pathlib import Path
 
-secret = 'MYSUPERSECRETKEY'
+secret = os.environ.get('SECRET_KEY')
 not_after = 60 # 1 minute
+
+def _get_secret():
+    if not secret:
+        raise RuntimeError('SECRET_KEY environment variable is not set')
+    return secret
+
 
 def keygen(username, password=None, login=True):
 
@@ -21,7 +28,7 @@ def keygen(username, password=None, login=True):
         'username': username,
         'nbf': now,
         'exp': now + not_after
-        }, secret, algorithm='HS256').decode()
+        }, _get_secret(), algorithm='HS256').decode()
 
     return token
 
@@ -42,7 +49,7 @@ def authenticate(request):
         return None
 
     try:
-        decoded = jwt.decode(token, secret, algorithms=['HS256'])
+        decoded = jwt.decode(token, _get_secret(), algorithms=['HS256'])
     except Exception as e:
         print(e)
         return None
