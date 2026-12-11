@@ -1,4 +1,6 @@
 import sqlite3
+import secrets
+
 from flask import Blueprint, render_template, redirect, request, g
 
 import libposts
@@ -18,7 +20,8 @@ def do_view(username=None):
     posts = libposts.get_posts(username)
     users = libuser.userlist()
 
-    return render_template('posts.view.html', posts=posts, username=username, users=users)
+    g.session['posts_csrf_token'] = secrets.token_hex(32)
+    return render_template('posts.view.html', posts=posts, username=username, users=users, csrf_token=g.session['posts_csrf_token'])
 
 
 @mod_posts.route('/', methods=['POST'])
@@ -28,6 +31,9 @@ def do_create():
         return redirect('/user/login')
 
     if request.method == 'POST':
+
+        if not g.session.get('posts_csrf_token') or g.session['posts_csrf_token'] != request.form.get('csrf_token'):
+            return redirect('/')
 
         username = g.session['username']
         text = request.form.get('text')
