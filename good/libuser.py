@@ -15,7 +15,7 @@ HERE = Path(__file__).parent
 def login(username, password, **kwargs):
 
     conn = sqlite3.connect('db_users.sqlite')
-    conn.set_trace_callback(print)
+    conn.set_trace_callback(None)
     conn.row_factory = sqlite3.Row
     c = conn.cursor()
 
@@ -55,10 +55,10 @@ def login(username, password, **kwargs):
 def user_create(username, password=None):
 
     conn = sqlite3.connect('db_users.sqlite')
-    conn.set_trace_callback(print)
+    conn.set_trace_callback(None)
     conn.row_factory = sqlite3.Row
     c = conn.cursor()
-    c.execute("INSERT INTO users (username, password, salt, failures, mfa_enabled, mfa_secret) VALUES ('%s', '%s', '%s', '%d', '%d', '%s')" %(username, '', '', 0, 0, ''))
+    c.execute("INSERT INTO users (username, password, salt, failures, mfa_enabled, mfa_secret) VALUES (?, '', '', 0, 0, '')", (username,))
     conn.commit()
 
     if password:
@@ -84,7 +84,7 @@ def password_set(username, password):
     key = kdf.derive(password.encode())
 
     conn = sqlite3.connect('db_users.sqlite')
-    conn.set_trace_callback(print)
+    conn.set_trace_callback(None)
     conn.row_factory = sqlite3.Row
     c = conn.cursor()
 
@@ -96,7 +96,7 @@ def password_set(username, password):
 def userlist():
 
     conn = sqlite3.connect('db_users.sqlite')
-    conn.set_trace_callback(print)
+    conn.set_trace_callback(None)
     conn.row_factory = sqlite3.Row
     c = conn.cursor()
 
