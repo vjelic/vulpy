@@ -4,9 +4,26 @@ import libsession
 import libposts
 import libapi
 from jsonschema import validate, ValidationError
+from time import monotonic
 
 
 mod_api = Blueprint('mod_api', __name__, template_folder='templates')
+
+key_attempts = {}
+key_attempts_window = 60
+key_attempts_max = 5
+
+
+def too_many_key_attempts(ip):
+    now = monotonic()
+    attempts = [t for t in key_attempts.get(ip, []) if now - t < key_attempts_window]
+    if len(attempts) >= key_attempts_max:
+        key_attempts[ip] = attempts
+        return True
+    attempts.append(now)
+    key_attempts[ip] = attempts
+    return False
+
 
 key_schema = {
     "type" : "object",
@@ -32,6 +49,9 @@ post_schema = {
 @mod_api.route('/key', methods=['POST'])
 def do_key_create():
     data = request.get_json()
+
+    if too_many_key_attempts(request.remote_addr or 'unknown'):
+        return jsonify({'error': 'too many requests'}), 429
 
     try:
         validate(data, key_schema)
@@ -61,7 +81,6 @@ def do_post_create():
     if not username:
         return jsonify({'error': 'invalid authentication'}), 401
 
-    print(request.get_json())
     return "You are awesome! Post created."
 
 
