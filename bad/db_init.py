@@ -6,10 +6,16 @@ import sqlite3
 
 def db_init_users():
 
+    admin_password = os.environ.get('ADMIN_PASSWORD')
+    elliot_password = os.environ.get('ELLIOT_PASSWORD')
+    tim_password = os.environ.get('TIM_PASSWORD')
+    if not admin_password or not elliot_password or not tim_password:
+        raise ValueError("ADMIN_PASSWORD, ELLIOT_PASSWORD and TIM_PASSWORD environment variables must be set.")
+
     users = [
-        ('admin', 'SuperSecret'),
-        ('elliot', '123123123'),
-        ('tim', '12345678')
+        ('admin', admin_password),
+        ('elliot', elliot_password),
+        ('tim', tim_password)
     ]
 
     conn = sqlite3.connect('db_users.sqlite')
@@ -17,7 +23,7 @@ def db_init_users():
     c.execute("CREATE TABLE users (username text, password text, failures int, mfa_enabled int, mfa_secret text)")
 
     for u,p in users:
-        c.execute("INSERT INTO users (username, password, failures, mfa_enabled, mfa_secret) VALUES ('%s', '%s', '%d', '%d', '%s')" %(u, p, 0, 0, ''))
+        c.execute("INSERT INTO users (username, password, failures, mfa_enabled, mfa_secret) VALUES (?, ?, ?, ?, ?)", (u, p, 0, 0, ''))
 
     conn.commit()
     conn.close()
