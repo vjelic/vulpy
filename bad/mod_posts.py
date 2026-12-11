@@ -1,5 +1,7 @@
+import hmac
+import secrets
 import sqlite3
-from flask import Blueprint, render_template, redirect, request, g
+from flask import Blueprint, render_template, redirect, request, g, session
 
 import libposts
 import libuser
@@ -15,10 +17,13 @@ def do_view(username=None):
         if 'username' in g.session:
             username = g.session['username']
 
+    if 'csrf_token' not in session:
+        session['csrf_token'] = secrets.token_urlsafe(32)
+
     posts = libposts.get_posts(username)
     users = libuser.userlist()
 
-    return render_template('posts.view.html', posts=posts, username=username, users=users)
+    return render_template('posts.view.html', posts=posts, username=username, users=users, csrf_token=session['csrf_token'])
 
 
 @mod_posts.route('/', methods=['POST'])
@@ -28,6 +33,9 @@ def do_create():
         return redirect('/user/login')
 
     if request.method == 'POST':
+
+        if not hmac.compare_digest(request.form.get('csrf_token', ''), session.get('csrf_token', '')):
+            return redirect('/')
 
         username = g.session['username']
         text = request.form.get('text')
