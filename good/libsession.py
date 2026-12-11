@@ -1,12 +1,13 @@
 import json
 import base64
+import os
 
 import geoip2.database
 
 from cryptography.fernet import Fernet
 
 
-key = 'JHtM1wEt1I1J9N_Evjwqr3yYauXIqSxYzFnRhcf0ZG0='
+key = os.environ['FERNET_KEY']
 fernet = Fernet(key)
 ttl = 7200 # seconds
 reader = geoip2.database.Reader('GeoLite2-Country.mmdb')
@@ -31,7 +32,7 @@ def create(request, response, username):
 
     response.set_cookie('vulpy_session', fernet.encrypt(
         (username + '|' + country).encode()
-    ))
+    ), secure=True, httponly=True, samesite='Lax')
 
     return response
 
