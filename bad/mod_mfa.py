@@ -1,10 +1,11 @@
 
 import base64
+import secrets
 from io import BytesIO
 
 import pyotp
 import qrcode
-from flask import Blueprint, flash, g, redirect, render_template, request
+from flask import Blueprint, flash, g, redirect, render_template, request, session
 
 import libmfa
 
@@ -29,7 +30,9 @@ def do_mfa_view():
         img.save(buffered, format="PNG")
         img_str = base64.b64encode(buffered.getvalue()).decode()
 
-        return render_template('mfa.enable.html', secret_url=secret_url, img_str=img_str)
+        csrf_token = secrets.token_hex(32)
+        session['csrf_token'] = csrf_token
+        return render_template('mfa.enable.html', secret_url=secret_url, img_str=img_str, csrf_token=csrf_token)
 
 
 @mod_mfa.route('/', methods=['POST'])
@@ -37,6 +40,13 @@ def do_mfa_enable():
 
     if 'username' not in g.session:
         return redirect('/user/login')
+
+    csrf_token = session.get('csrf_token')
+    form_token = request.form.get('csrf_token')
+
+    if not csrf_token or not form_token or not secrets.compare_digest(csrf_token, form_token):
+        flash("Invalid CSRF token")
+        return redirect('/mfa/')
 
     secret = libmfa.mfa_get_secret(g.session['username'])
 
