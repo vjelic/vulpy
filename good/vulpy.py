@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 
+import os
 from pathlib import Path
 
 from flask import Flask, g, redirect, request
@@ -14,7 +15,10 @@ from mod_api import mod_api
 import libsession
 
 app = Flask('vulpy')
-app.config['SECRET_KEY'] = '123aa8a93bdde342c871564a62282af857bda14b3359fde95d0c5e4b321610c1'
+secret_key = os.environ.get('SECRET_KEY')
+if not secret_key:
+    raise RuntimeError('SECRET_KEY environment variable is not set')
+app.config['SECRET_KEY'] = secret_key
 
 app.register_blueprint(mod_hello, url_prefix='/hello')
 app.register_blueprint(mod_user, url_prefix='/user')
@@ -50,5 +54,6 @@ def add_csp_headers(response):
         response.headers['Content-Security-Policy'] = csp
     return response
 
-app.run(debug=True, host='127.0.1.1', port=5001, extra_files='csp.txt')
+debug_enabled = os.getenv('FLASK_DEBUG', '0') == '1'
+app.run(debug=debug_enabled, host='127.0.1.1', port=5001, extra_files='csp.txt')
 
