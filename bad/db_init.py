@@ -7,9 +7,9 @@ import sqlite3
 def db_init_users():
 
     users = [
-        ('admin', 'SuperSecret'),
-        ('elliot', '123123123'),
-        ('tim', '12345678')
+        ('admin', os.environ['ADMIN_INITIAL_PASSWORD']),
+        ('elliot', os.environ['ELLIOT_INITIAL_PASSWORD']),
+        ('tim', os.environ['TIM_INITIAL_PASSWORD'])
     ]
 
     conn = sqlite3.connect('db_users.sqlite')
@@ -17,7 +17,7 @@ def db_init_users():
     c.execute("CREATE TABLE users (username text, password text, failures int, mfa_enabled int, mfa_secret text)")
 
     for u,p in users:
-        c.execute("INSERT INTO users (username, password, failures, mfa_enabled, mfa_secret) VALUES ('%s', '%s', '%d', '%d', '%s')" %(u, p, 0, 0, ''))
+        c.execute("INSERT INTO users (username, password, failures, mfa_enabled, mfa_secret) VALUES (?, ?, ?, ?, ?)", (u, p, 0, 0, ''))
 
     conn.commit()
     conn.close()
