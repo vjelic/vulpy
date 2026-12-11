@@ -1,10 +1,28 @@
 import sqlite3
+import time
 from flask import Blueprint, render_template, redirect, request, g, session, make_response, flash
 import libuser
 import libsession
 import libmfa
 
 mod_user = Blueprint('mod_user', __name__, template_folder='templates')
+
+_login_attempts = {}
+
+
+def check_login_rate_limit():
+    client_ip = request.remote_addr
+    now = time.time()
+    attempts = [t for t in _login_attempts.get(client_ip, []) if now - t < 900]
+    if len(attempts) >= 5:
+        return False
+    attempts.append(now)
+    _login_attempts[client_ip] = attempts
+    return True
+
+
+def reset_login_rate_limit():
+    _login_attempts.pop(request.remote_addr, None)
 
 
 @mod_user.route('/login', methods=['GET', 'POST'])
@@ -13,6 +31,10 @@ def do_login():
     session.pop('username', None)
 
     if request.method == 'POST':
+
+        if not check_login_rate_limit():
+            flash("Too many login attempts, please try again later")
+            return render_template('user.login.mfa.html')
 
         username = request.form.get('username')
         password = request.form.get('password')
@@ -29,6 +51,7 @@ def do_login():
                 flash("Invalid OTP");
                 return render_template('user.login.mfa.html')
 
+        reset_login_rate_limit()
         response = make_response(redirect('/'))
         response = libsession.create(request=request, response=response, username=username)
         return response
@@ -43,6 +66,10 @@ def do_create():
 
     if request.method == 'POST':
 
+        if not check_login_rate_limit():
+            flash("Too many attempts, please try again later")
+            return render_template('user.create.html')
+
         username = request.form.get('username')
         password = request.form.get('password')
         email = request.form.get('password')
@@ -50,6 +77,7 @@ def do_create():
         session['username'] = libuser.login(username, password)
 
         if session['username']:
+            reset_login_rate_limit()
             return redirect('/')
 
     return render_template('user.create.html')
