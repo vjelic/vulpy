@@ -4237,7 +4237,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "generic-api-key has detected secret for file good/libsession.py at commit 8cc6d4b2642694e284b0c4581ff06d97b962d886."
+            "text": "generic-api-key has detected secret for file good/libsession.py at commit 1ef2c12f4a049a2b1f6b67b36bc6fafa338490e4."
           },
           "locations": [
             {
@@ -4259,11 +4259,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-10T23:33:22Z",
-            "commitMessage": "Longer budget for whole-tree remediation + triage concurrency 8",
-            "author": "glog-bot",
-            "commitSha": "8cc6d4b2642694e284b0c4581ff06d97b962d886",
-            "email": "glog-bot@glog.ai"
+            "date": "2026-12-11T01:28:58Z",
+            "commitMessage": "[2026-12-11 01:28:58] Glog.AI assessment",
+            "author": "vjelic",
+            "commitSha": "1ef2c12f4a049a2b1f6b67b36bc6fafa338490e4",
+            "email": "8202788+vjelic@users.noreply.github.com"
           },
           "properties": {
             "glog-source-rule-id": "generic-api-key"
