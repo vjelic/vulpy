@@ -1,10 +1,12 @@
-import json
-import base64
+import secrets
+
+server_sessions = {}
 
 
 def create(response, username):
-    session = base64.b64encode(json.dumps({'username': username}).encode())
-    response.set_cookie('vulpy_session', session)
+    session_id = secrets.token_urlsafe(32)
+    server_sessions[session_id] = {'username': username}
+    response.set_cookie('vulpy_session', session_id, secure=True, httponly=True, samesite='Lax')
     return response
 
 
@@ -15,9 +17,7 @@ def load(request):
 
     try:
         if cookie:
-            decoded = base64.b64decode(cookie.encode())
-            if decoded:
-                session = json.loads(base64.b64decode(cookie))
+            session = server_sessions[cookie]
     except Exception:
         pass
 
