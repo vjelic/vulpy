@@ -1,10 +1,19 @@
+import hmac
 import json
 import base64
+import hashlib
+
+from flask import current_app
+
+
+def _sign(data):
+    return hmac.new(current_app.config['SECRET_KEY'].encode(), data, hashlib.sha256).hexdigest()
 
 
 def create(response, username):
-    session = base64.b64encode(json.dumps({'username': username}).encode())
-    response.set_cookie('vulpy_session', session)
+    data = base64.b64encode(json.dumps({'username': username}).encode())
+    session = data.decode() + '.' + _sign(data)
+    response.set_cookie('vulpy_session', session, secure=True, httponly=True, samesite='Lax')
     return response
 
 
@@ -15,9 +24,9 @@ def load(request):
 
     try:
         if cookie:
-            decoded = base64.b64decode(cookie.encode())
-            if decoded:
-                session = json.loads(base64.b64decode(cookie))
+            data, sep, signature = cookie.rpartition('.')
+            if sep and hmac.compare_digest(_sign(data.encode()), signature):
+                session = json.loads(base64.b64decode(data))
     except Exception:
         pass
 
