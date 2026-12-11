@@ -1,3 +1,4 @@
+import secrets
 import sqlite3
 from flask import Blueprint, render_template, redirect, request, g, session, make_response, flash
 import libuser
@@ -30,7 +31,9 @@ def do_mfa_view():
         img.save(buffered, format="PNG")
         img_str = base64.b64encode(buffered.getvalue()).decode()
 
-        return render_template('mfa.enable.html', secret_url=secret_url, img_str=img_str)
+        session['csrf_token'] = secrets.token_urlsafe(32)
+
+        return render_template('mfa.enable.html', secret_url=secret_url, img_str=img_str, csrf_token=session['csrf_token'])
 
 
 @mod_mfa.route('/', methods=['POST'])
@@ -38,6 +41,11 @@ def do_mfa_enable():
 
     if 'username' not in g.session:
         return redirect('/user/login')
+
+    csrf_expected = session.get('csrf_token')
+    if not csrf_expected or not secrets.compare_digest(request.form.get('csrf_token', ''), csrf_expected):
+        flash("Invalid or missing CSRF token")
+        return redirect('/mfa/')
 
     secret = libmfa.mfa_get_secret(g.session['username'])
 
