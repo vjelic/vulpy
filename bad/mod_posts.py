@@ -1,5 +1,6 @@
+import secrets
 import sqlite3
-from flask import Blueprint, render_template, redirect, request, g
+from flask import Blueprint, flash, render_template, redirect, request, g, session
 
 import libposts
 import libuser
@@ -18,7 +19,10 @@ def do_view(username=None):
     posts = libposts.get_posts(username)
     users = libuser.userlist()
 
-    return render_template('posts.view.html', posts=posts, username=username, users=users)
+    if 'csrf_token' not in session:
+        session['csrf_token'] = secrets.token_hex(32)
+
+    return render_template('posts.view.html', posts=posts, username=username, users=users, csrf_token=session['csrf_token'])
 
 
 @mod_posts.route('/', methods=['POST'])
@@ -26,6 +30,13 @@ def do_create():
 
     if 'username' not in g.session:
         return redirect('/user/login')
+
+    csrf_token = session.get('csrf_token')
+    form_token = request.form.get('csrf_token')
+
+    if not csrf_token or not form_token or not secrets.compare_digest(csrf_token, form_token):
+        flash("Invalid CSRF token")
+        return redirect('/')
 
     if request.method == 'POST':
 
