@@ -6,18 +6,23 @@ import sqlite3
 
 def db_init_users():
 
-    users = [
-        ('admin', 'SuperSecret'),
-        ('elliot', '123123123'),
-        ('tim', '12345678')
-    ]
+    users = []
+    for username in ('admin', 'elliot', 'tim'):
+        password = os.environ.get(f'{username.upper()}_INITIAL_PASSWORD')
+        if not password:
+            raise ValueError(
+                f"{username.upper()}_INITIAL_PASSWORD environment variable is not set. "
+                "Please set it to a strong, unique password before running "
+                "the application setup."
+            )
+        users.append((username, password))
 
     conn = sqlite3.connect('db_users.sqlite')
     c = conn.cursor()
     c.execute("CREATE TABLE users (username text, password text, failures int, mfa_enabled int, mfa_secret text)")
 
     for u,p in users:
-        c.execute("INSERT INTO users (username, password, failures, mfa_enabled, mfa_secret) VALUES ('%s', '%s', '%d', '%d', '%s')" %(u, p, 0, 0, ''))
+        c.execute("INSERT INTO users (username, password, failures, mfa_enabled, mfa_secret) VALUES (?, ?, ?, ?, ?)", (u, p, 0, 0, ''))
 
     conn.commit()
     conn.close()
