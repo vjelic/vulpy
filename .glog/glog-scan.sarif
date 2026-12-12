@@ -863,17 +863,17 @@
               }
             },
             {
-              "id": "CVE-2025-8869/pkg:pypi/pip@25.1.1",
-              "name": "CVE-2025-8869 in pkg:pypi/pip@25.1.1",
+              "id": "CVE-2025-8869/pkg:pypi/pip@25.0.1",
+              "name": "CVE-2025-8869 in pkg:pypi/pip@25.0.1",
               "shortDescription": {
-                "text": "CVE-2025-8869 in pkg:pypi/pip@25.1.1"
+                "text": "CVE-2025-8869 in pkg:pypi/pip@25.0.1"
               },
               "fullDescription": {
                 "text": "pip&#39;s fallback tar extraction doesn&#39;t check symbolic links point to extraction directory"
               },
               "help": {
-                "text": "- Description: pip&#39;s fallback tar extraction doesn&#39;t check symbolic links point to extraction directory\n- Advisory:\n  - Vulnerability: CVE-2025-8869\n  - Component: pkg:pypi/pip@25.1.1\n- Mitigation: Update to version 25.3 to resolve CVE-2025-8869 or update to version 26.2.0 to resolve additional vulnerabilities for this package.",
-                "markdown": "- Description: pip&#39;s fallback tar extraction doesn&#39;t check symbolic links point to extraction directory\n- Advisory:\n  - Vulnerability: `CVE-2025-8869`\n  - Component: `pkg:pypi/pip@25.1.1`\n- Mitigation: Update to version 25.3 to resolve CVE-2025-8869 or update to version 26.2.0 to resolve additional vulnerabilities for this package."
+                "text": "- Description: pip&#39;s fallback tar extraction doesn&#39;t check symbolic links point to extraction directory\n- Advisory:\n  - Vulnerability: CVE-2025-8869\n  - Component: pkg:pypi/pip@25.0.1\n- Mitigation: Update to version 25.3 to resolve CVE-2025-8869 or update to version 26.2.0 to resolve additional vulnerabilities for this package.",
+                "markdown": "- Description: pip&#39;s fallback tar extraction doesn&#39;t check symbolic links point to extraction directory\n- Advisory:\n  - Vulnerability: `CVE-2025-8869`\n  - Component: `pkg:pypi/pip@25.0.1`\n- Mitigation: Update to version 25.3 to resolve CVE-2025-8869 or update to version 26.2.0 to resolve additional vulnerabilities for this package."
               },
               "properties": {
                 "security-severity": "5.0",
@@ -884,17 +884,17 @@
               }
             },
             {
-              "id": "CVE-2026-13346/pkg:pypi/pip@25.1.1",
-              "name": "CVE-2026-13346 in pkg:pypi/pip@25.1.1",
+              "id": "CVE-2026-13346/pkg:pypi/pip@25.0.1",
+              "name": "CVE-2026-13346 in pkg:pypi/pip@25.0.1",
               "shortDescription": {
-                "text": "CVE-2026-13346 in pkg:pypi/pip@25.1.1"
+                "text": "CVE-2026-13346 in pkg:pypi/pip@25.0.1"
               },
               "fullDescription": {
                 "text": "pip would incorrectly handle doubly-encoded package URLs from indexes"
               },
               "help": {
-                "text": "- Description: pip would incorrectly handle doubly-encoded package URLs from indexes\n- Advisory:\n  - Vulnerability: CVE-2026-13346\n  - Component: pkg:pypi/pip@25.1.1\n- Mitigation: Update to version 26.2.0.",
-                "markdown": "- Description: pip would incorrectly handle doubly-encoded package URLs from indexes\n- Advisory:\n  - Vulnerability: `CVE-2026-13346`\n  - Component: `pkg:pypi/pip@25.1.1`\n- Mitigation: Update to version 26.2.0."
+                "text": "- Description: pip would incorrectly handle doubly-encoded package URLs from indexes\n- Advisory:\n  - Vulnerability: CVE-2026-13346\n  - Component: pkg:pypi/pip@25.0.1\n- Mitigation: Update to version 26.2.0.",
+                "markdown": "- Description: pip would incorrectly handle doubly-encoded package URLs from indexes\n- Advisory:\n  - Vulnerability: `CVE-2026-13346`\n  - Component: `pkg:pypi/pip@25.0.1`\n- Mitigation: Update to version 26.2.0."
               },
               "properties": {
                 "security-severity": "5.0",
@@ -905,17 +905,17 @@
               }
             },
             {
-              "id": "CVE-2026-133949/pkg:pypi/pip@25.1.1",
-              "name": "CVE-2026-133949 in pkg:pypi/pip@25.1.1",
+              "id": "CVE-2026-133949/pkg:pypi/pip@25.0.1",
+              "name": "CVE-2026-133949 in pkg:pypi/pip@25.0.1",
               "shortDescription": {
-                "text": "CVE-2026-133949 in pkg:pypi/pip@25.1.1"
+                "text": "CVE-2026-133949 in pkg:pypi/pip@25.0.1"
               },
               "fullDescription": {
                 "text": "pip bundles compromised eMudhra certificates via certifi"
               },
               "help": {
-                "text": "- Description: pip bundles compromised eMudhra certificates via certifi\n- Advisory:\n  - Vulnerability: CVE-2026-133949\n  - Component: pkg:pypi/pip@25.1.1\n- Mitigation: Update to version b3b696fe2122f2339d782517559bfade2cb6b879 to resolve CVE-2026-133949 or update to version 26.2.0 to resolve additional vulnerabilities for this package.",
-                "markdown": "- Description: pip bundles compromised eMudhra certificates via certifi\n- Advisory:\n  - Vulnerability: `CVE-2026-133949`\n  - Component: `pkg:pypi/pip@25.1.1`\n- Mitigation: Update to version b3b696fe2122f2339d782517559bfade2cb6b879 to resolve CVE-2026-133949 or update to version 26.2.0 to resolve additional vulnerabilities for this package."
+                "text": "- Description: pip bundles compromised eMudhra certificates via certifi\n- Advisory:\n  - Vulnerability: CVE-2026-133949\n  - Component: pkg:pypi/pip@25.0.1\n- Mitigation: Update to version b3b696fe2122f2339d782517559bfade2cb6b879 to resolve CVE-2026-133949 or update to version 26.2.0 to resolve additional vulnerabilities for this package.",
+                "markdown": "- Description: pip bundles compromised eMudhra certificates via certifi\n- Advisory:\n  - Vulnerability: `CVE-2026-133949`\n  - Component: `pkg:pypi/pip@25.0.1`\n- Mitigation: Update to version b3b696fe2122f2339d782517559bfade2cb6b879 to resolve CVE-2026-133949 or update to version 26.2.0 to resolve additional vulnerabilities for this package."
               },
               "properties": {
                 "security-severity": "8.0",
@@ -926,17 +926,17 @@
               }
             },
             {
-              "id": "CVE-2026-3219/pkg:pypi/pip@25.1.1",
-              "name": "CVE-2026-3219 in pkg:pypi/pip@25.1.1",
+              "id": "CVE-2026-3219/pkg:pypi/pip@25.0.1",
+              "name": "CVE-2026-3219 in pkg:pypi/pip@25.0.1",
               "shortDescription": {
-                "text": "CVE-2026-3219 in pkg:pypi/pip@25.1.1"
+                "text": "CVE-2026-3219 in pkg:pypi/pip@25.0.1"
               },
               "fullDescription": {
                 "text": "pip has an interpretation conflict due to handling both concatenated tar and ZIP files as ZIP files"
               },
               "help": {
-                "text": "- Description: pip has an interpretation conflict due to handling both concatenated tar and ZIP files as ZIP files\n- Advisory:\n  - Vulnerability: CVE-2026-3219\n  - Component: pkg:pypi/pip@25.1.1\n- Mitigation: Update to version 26.1 to resolve CVE-2026-3219 or update to version 26.2.0 to resolve additional vulnerabilities for this package.",
-                "markdown": "- Description: pip has an interpretation conflict due to handling both concatenated tar and ZIP files as ZIP files\n- Advisory:\n  - Vulnerability: `CVE-2026-3219`\n  - Component: `pkg:pypi/pip@25.1.1`\n- Mitigation: Update to version 26.1 to resolve CVE-2026-3219 or update to version 26.2.0 to resolve additional vulnerabilities for this package."
+                "text": "- Description: pip has an interpretation conflict due to handling both concatenated tar and ZIP files as ZIP files\n- Advisory:\n  - Vulnerability: CVE-2026-3219\n  - Component: pkg:pypi/pip@25.0.1\n- Mitigation: Update to version 26.1 to resolve CVE-2026-3219 or update to version 26.2.0 to resolve additional vulnerabilities for this package.",
+                "markdown": "- Description: pip has an interpretation conflict due to handling both concatenated tar and ZIP files as ZIP files\n- Advisory:\n  - Vulnerability: `CVE-2026-3219`\n  - Component: `pkg:pypi/pip@25.0.1`\n- Mitigation: Update to version 26.1 to resolve CVE-2026-3219 or update to version 26.2.0 to resolve additional vulnerabilities for this package."
               },
               "properties": {
                 "security-severity": "5.0",
@@ -947,17 +947,17 @@
               }
             },
             {
-              "id": "CVE-2026-6357/pkg:pypi/pip@25.1.1",
-              "name": "CVE-2026-6357 in pkg:pypi/pip@25.1.1",
+              "id": "CVE-2026-6357/pkg:pypi/pip@25.0.1",
+              "name": "CVE-2026-6357 in pkg:pypi/pip@25.0.1",
               "shortDescription": {
-                "text": "CVE-2026-6357 in pkg:pypi/pip@25.1.1"
+                "text": "CVE-2026-6357 in pkg:pypi/pip@25.0.1"
               },
               "fullDescription": {
                 "text": "pip Vulnerable to Inclusion of Functionality from Untrusted Control Sphere"
               },
               "help": {
-                "text": "- Description: pip Vulnerable to Inclusion of Functionality from Untrusted Control Sphere\n- Advisory:\n  - Vulnerability: CVE-2026-6357\n  - Component: pkg:pypi/pip@25.1.1\n- Mitigation: Update to version 26.1 to resolve CVE-2026-6357 or update to version 26.2.0 to resolve additional vulnerabilities for this package.",
-                "markdown": "- Description: pip Vulnerable to Inclusion of Functionality from Untrusted Control Sphere\n- Advisory:\n  - Vulnerability: `CVE-2026-6357`\n  - Component: `pkg:pypi/pip@25.1.1`\n- Mitigation: Update to version 26.1 to resolve CVE-2026-6357 or update to version 26.2.0 to resolve additional vulnerabilities for this package."
+                "text": "- Description: pip Vulnerable to Inclusion of Functionality from Untrusted Control Sphere\n- Advisory:\n  - Vulnerability: CVE-2026-6357\n  - Component: pkg:pypi/pip@25.0.1\n- Mitigation: Update to version 26.1 to resolve CVE-2026-6357 or update to version 26.2.0 to resolve additional vulnerabilities for this package.",
+                "markdown": "- Description: pip Vulnerable to Inclusion of Functionality from Untrusted Control Sphere\n- Advisory:\n  - Vulnerability: `CVE-2026-6357`\n  - Component: `pkg:pypi/pip@25.0.1`\n- Mitigation: Update to version 26.1 to resolve CVE-2026-6357 or update to version 26.2.0 to resolve additional vulnerabilities for this package."
               },
               "properties": {
                 "security-severity": "5.0",
@@ -968,17 +968,17 @@
               }
             },
             {
-              "id": "CVE-2026-8643/pkg:pypi/pip@25.1.1",
-              "name": "CVE-2026-8643 in pkg:pypi/pip@25.1.1",
+              "id": "CVE-2026-8643/pkg:pypi/pip@25.0.1",
+              "name": "CVE-2026-8643 in pkg:pypi/pip@25.0.1",
               "shortDescription": {
-                "text": "CVE-2026-8643 in pkg:pypi/pip@25.1.1"
+                "text": "CVE-2026-8643 in pkg:pypi/pip@25.0.1"
               },
               "fullDescription": {
                 "text": "pip: Path traversal in console_scripts/gui_scripts entry point names allows installing scripts outside of target directory"
               },
               "help": {
-                "text": "- Description: pip: Path traversal in console_scripts/gui_scripts entry point names allows installing scripts outside of target directory\n- Advisory:\n  - Vulnerability: CVE-2026-8643\n  - Component: pkg:pypi/pip@25.1.1\n- Mitigation: Update to version 26.1.2 to resolve CVE-2026-8643 or update to version 26.2.0 to resolve additional vulnerabilities for this package.",
-                "markdown": "- Description: pip: Path traversal in console_scripts/gui_scripts entry point names allows installing scripts outside of target directory\n- Advisory:\n  - Vulnerability: `CVE-2026-8643`\n  - Component: `pkg:pypi/pip@25.1.1`\n- Mitigation: Update to version 26.1.2 to resolve CVE-2026-8643 or update to version 26.2.0 to resolve additional vulnerabilities for this package."
+                "text": "- Description: pip: Path traversal in console_scripts/gui_scripts entry point names allows installing scripts outside of target directory\n- Advisory:\n  - Vulnerability: CVE-2026-8643\n  - Component: pkg:pypi/pip@25.0.1\n- Mitigation: Update to version 26.1.2 to resolve CVE-2026-8643 or update to version 26.2.0 to resolve additional vulnerabilities for this package.",
+                "markdown": "- Description: pip: Path traversal in console_scripts/gui_scripts entry point names allows installing scripts outside of target directory\n- Advisory:\n  - Vulnerability: `CVE-2026-8643`\n  - Component: `pkg:pypi/pip@25.0.1`\n- Mitigation: Update to version 26.1.2 to resolve CVE-2026-8643 or update to version 26.2.0 to resolve additional vulnerabilities for this package."
               },
               "properties": {
                 "security-severity": "5.0",
@@ -4237,7 +4237,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "generic-api-key has detected secret for file good/libsession.py at commit 57c84ff10ee78411d220b39e94b3a9629d58c788."
+            "text": "generic-api-key has detected secret for file good/libsession.py at commit 24a933e64186861fd84b861590d95a539063cd2d."
           },
           "locations": [
             {
@@ -4259,11 +4259,11 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-11T03:03:27Z",
-            "commitMessage": "[2026-12-11 03:03:27] Glog.AI assessment",
-            "author": "vjelic",
-            "commitSha": "57c84ff10ee78411d220b39e94b3a9629d58c788",
-            "email": "8202788+vjelic@users.noreply.github.com"
+            "date": "2026-12-12T00:49:54Z",
+            "commitMessage": "Link SARIF issues to remediation PRs (Closes + comments via fingerprint join); dep caches; fix chunk size 6",
+            "author": "glog-bot",
+            "commitSha": "24a933e64186861fd84b861590d95a539063cd2d",
+            "email": "glog-bot@glog.ai"
           },
           "properties": {
             "glog-source-rule-id": "generic-api-key"
@@ -5176,12 +5176,12 @@
           }
         },
         {
-          "ruleId": "CVE-2025-8869/pkg:pypi/pip@25.1.1",
+          "ruleId": "CVE-2025-8869/pkg:pypi/pip@25.0.1",
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "CVE-2025-8869 in pkg:pypi/pip@25.1.1: pip&#39;s fallback tar extraction doesn&#39;t check symbolic links point to extraction directory. Update to version 25.3 to resolve CVE-2025-8869 or update to version 26.2.0 to resolve additional vulnerabilities for this package.",
-            "markdown": "- Description: pip&#39;s fallback tar extraction doesn&#39;t check symbolic links point to extraction directory\n- Advisory:\n  - Vulnerability: `CVE-2025-8869`\n  - Component: `pkg:pypi/pip@25.1.1`\n- Mitigation: Update to version 25.3 to resolve CVE-2025-8869 or update to version 26.2.0 to resolve additional vulnerabilities for this package."
+            "text": "CVE-2025-8869 in pkg:pypi/pip@25.0.1: pip&#39;s fallback tar extraction doesn&#39;t check symbolic links point to extraction directory. Update to version 25.3 to resolve CVE-2025-8869 or update to version 26.2.0 to resolve additional vulnerabilities for this package.",
+            "markdown": "- Description: pip&#39;s fallback tar extraction doesn&#39;t check symbolic links point to extraction directory\n- Advisory:\n  - Vulnerability: `CVE-2025-8869`\n  - Component: `pkg:pypi/pip@25.0.1`\n- Mitigation: Update to version 25.3 to resolve CVE-2025-8869 or update to version 26.2.0 to resolve additional vulnerabilities for this package."
           },
           "locations": [
             {
@@ -5193,36 +5193,36 @@
                 "region": {
                   "startLine": 1,
                   "snippet": {
-                    "text": "Vulnerability CVE-2025-8869 in CVE-2025-8869/pkg:pypi/pip@25.1.1"
+                    "text": "Vulnerability CVE-2025-8869 in CVE-2025-8869/pkg:pypi/pip@25.0.1"
                   },
                   "sourceLanguage": "oss"
                 }
               },
               "message": {
-                "text": "Vulnerability CVE-2025-8869 in CVE-2025-8869/pkg:pypi/pip@25.1.1"
+                "text": "Vulnerability CVE-2025-8869 in CVE-2025-8869/pkg:pypi/pip@25.0.1"
               }
             }
           ],
           "partialFingerprints": {
-            "primaryLocationLineHash/v1": "003f6e16030cadcaef0c94e86481f174a0239bfd8b547a910e59cb4cc57066d9:1",
-            "glog-pfp-ruleFileLineCode/v1": "a09826d60f66f0529d9d36af7081cd3622348c2cb12c67bb5cb69b8b9cfca027",
-            "glog-pfp-ruleFileCode/v1": "0ff9ea578d0d3251f7277e2ec6583d1b1edabab066ec1615c551cd19315d869b",
-            "primaryLocationLineHash": "003f6e16030cadcaef0c94e86481f174a0239bfd8b547a910e59cb4cc57066d9:1"
+            "primaryLocationLineHash/v1": "ad931da5540a5893f366b1366de418ea62c8bad0eabadeb18acdc1f5d8931aa8:1",
+            "glog-pfp-ruleFileLineCode/v1": "69dd949764c7f7ac238531af2e15c39b77ec4d959a12d9e684285ce3090bccdd",
+            "glog-pfp-ruleFileCode/v1": "a8383c568dec2a916ae9b37ebe0ac0a3bd3b292a6e482ca43e97070bad891454",
+            "primaryLocationLineHash": "ad931da5540a5893f366b1366de418ea62c8bad0eabadeb18acdc1f5d8931aa8:1"
           },
           "fingerprints": {
-            "glog-fp-ruleFileCode/v1": "0ff9ea578d0d3251f7277e2ec6583d1b1edabab066ec1615c551cd19315d869b"
+            "glog-fp-ruleFileCode/v1": "a8383c568dec2a916ae9b37ebe0ac0a3bd3b292a6e482ca43e97070bad891454"
           },
           "properties": {
-            "glog-source-rule-id": "CVE-2025-8869/pkg:pypi/pip@25.1.1"
+            "glog-source-rule-id": "CVE-2025-8869/pkg:pypi/pip@25.0.1"
           }
         },
         {
-          "ruleId": "CVE-2026-13346/pkg:pypi/pip@25.1.1",
+          "ruleId": "CVE-2026-13346/pkg:pypi/pip@25.0.1",
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "CVE-2026-13346 in pkg:pypi/pip@25.1.1: pip would incorrectly handle doubly-encoded package URLs from indexes. Update to version 26.2.0.",
-            "markdown": "- Description: pip would incorrectly handle doubly-encoded package URLs from indexes\n- Advisory:\n  - Vulnerability: `CVE-2026-13346`\n  - Component: `pkg:pypi/pip@25.1.1`\n- Mitigation: Update to version 26.2.0."
+            "text": "CVE-2026-13346 in pkg:pypi/pip@25.0.1: pip would incorrectly handle doubly-encoded package URLs from indexes. Update to version 26.2.0.",
+            "markdown": "- Description: pip would incorrectly handle doubly-encoded package URLs from indexes\n- Advisory:\n  - Vulnerability: `CVE-2026-13346`\n  - Component: `pkg:pypi/pip@25.0.1`\n- Mitigation: Update to version 26.2.0."
           },
           "locations": [
             {
@@ -5234,36 +5234,36 @@
                 "region": {
                   "startLine": 1,
                   "snippet": {
-                    "text": "Vulnerability CVE-2026-13346 in CVE-2026-13346/pkg:pypi/pip@25.1.1"
+                    "text": "Vulnerability CVE-2026-13346 in CVE-2026-13346/pkg:pypi/pip@25.0.1"
                   },
                   "sourceLanguage": "oss"
                 }
               },
               "message": {
-                "text": "Vulnerability CVE-2026-13346 in CVE-2026-13346/pkg:pypi/pip@25.1.1"
+                "text": "Vulnerability CVE-2026-13346 in CVE-2026-13346/pkg:pypi/pip@25.0.1"
               }
             }
           ],
           "partialFingerprints": {
-            "primaryLocationLineHash/v1": "06edbcb2deb68c9a9fa5cb699d09252568d27a6bcb60b86a012c68f7534e502f:1",
-            "glog-pfp-ruleFileLineCode/v1": "6b572c628a049bb63b0dcc1fab4161c0c7a0300e35d2556020cb29fce2c9031c",
-            "glog-pfp-ruleFileCode/v1": "efcd3c20736293b82fab355b88d939c82207e24e3456afdabd907cc3a49a176e",
-            "primaryLocationLineHash": "06edbcb2deb68c9a9fa5cb699d09252568d27a6bcb60b86a012c68f7534e502f:1"
+            "primaryLocationLineHash/v1": "102e00fd5cc924562ad6f8ec6e465644d32960aa71501b083efb3556583bd4d0:1",
+            "glog-pfp-ruleFileLineCode/v1": "3f68ba7fa28e66640e3fe294c313ebbd5221174705b65775a3e3ca4c77bed4c0",
+            "glog-pfp-ruleFileCode/v1": "76ee1f78da5aaa0a2bda8eb91d39f3f5e7e2d553550c00f1fb29e9dd7cea6f70",
+            "primaryLocationLineHash": "102e00fd5cc924562ad6f8ec6e465644d32960aa71501b083efb3556583bd4d0:1"
           },
           "fingerprints": {
-            "glog-fp-ruleFileCode/v1": "efcd3c20736293b82fab355b88d939c82207e24e3456afdabd907cc3a49a176e"
+            "glog-fp-ruleFileCode/v1": "76ee1f78da5aaa0a2bda8eb91d39f3f5e7e2d553550c00f1fb29e9dd7cea6f70"
           },
           "properties": {
-            "glog-source-rule-id": "CVE-2026-13346/pkg:pypi/pip@25.1.1"
+            "glog-source-rule-id": "CVE-2026-13346/pkg:pypi/pip@25.0.1"
           }
         },
         {
-          "ruleId": "CVE-2026-133949/pkg:pypi/pip@25.1.1",
+          "ruleId": "CVE-2026-133949/pkg:pypi/pip@25.0.1",
           "kind": "fail",
           "level": "error",
           "message": {
-            "text": "CVE-2026-133949 in pkg:pypi/pip@25.1.1: pip bundles compromised eMudhra certificates via certifi. Update to version b3b696fe2122f2339d782517559bfade2cb6b879 to resolve CVE-2026-133949 or update to version 26.2.0 to resolve additional vulnerabilities for this package.",
-            "markdown": "- Description: pip bundles compromised eMudhra certificates via certifi\n- Advisory:\n  - Vulnerability: `CVE-2026-133949`\n  - Component: `pkg:pypi/pip@25.1.1`\n- Mitigation: Update to version b3b696fe2122f2339d782517559bfade2cb6b879 to resolve CVE-2026-133949 or update to version 26.2.0 to resolve additional vulnerabilities for this package."
+            "text": "CVE-2026-133949 in pkg:pypi/pip@25.0.1: pip bundles compromised eMudhra certificates via certifi. Update to version b3b696fe2122f2339d782517559bfade2cb6b879 to resolve CVE-2026-133949 or update to version 26.2.0 to resolve additional vulnerabilities for this package.",
+            "markdown": "- Description: pip bundles compromised eMudhra certificates via certifi\n- Advisory:\n  - Vulnerability: `CVE-2026-133949`\n  - Component: `pkg:pypi/pip@25.0.1`\n- Mitigation: Update to version b3b696fe2122f2339d782517559bfade2cb6b879 to resolve CVE-2026-133949 or update to version 26.2.0 to resolve additional vulnerabilities for this package."
           },
           "locations": [
             {
@@ -5275,36 +5275,36 @@
                 "region": {
                   "startLine": 1,
                   "snippet": {
-                    "text": "Vulnerability CVE-2026-133949 in CVE-2026-133949/pkg:pypi/pip@25.1.1"
+                    "text": "Vulnerability CVE-2026-133949 in CVE-2026-133949/pkg:pypi/pip@25.0.1"
                   },
                   "sourceLanguage": "oss"
                 }
               },
               "message": {
-                "text": "Vulnerability CVE-2026-133949 in CVE-2026-133949/pkg:pypi/pip@25.1.1"
+                "text": "Vulnerability CVE-2026-133949 in CVE-2026-133949/pkg:pypi/pip@25.0.1"
               }
             }
           ],
           "partialFingerprints": {
-            "primaryLocationLineHash/v1": "1cbc909de00b62ae92dafae3ec843756ad56a82dfb630e448faaa980d4309dad:1",
-            "glog-pfp-ruleFileLineCode/v1": "c880ef14aaa0d2efdf44da8c5f29b15019bd659dd38c31ef576347b868008025",
-            "glog-pfp-ruleFileCode/v1": "4e8f08057241620709d10939daa12ba099611008bc2d1d11a61a066b11823537",
-            "primaryLocationLineHash": "1cbc909de00b62ae92dafae3ec843756ad56a82dfb630e448faaa980d4309dad:1"
+            "primaryLocationLineHash/v1": "2e79ce4aea16bf666ed112a573da038e40821428e0268d8b882ae39489646187:1",
+            "glog-pfp-ruleFileLineCode/v1": "a9cfb9d92f635f267bac9da04e47c1185d90b2d3846789be8a0e1bff7acbbf72",
+            "glog-pfp-ruleFileCode/v1": "e2b001e64d1b056ace2618c8c4ceeebdf76f0dd7d6284314093218ed08c23eef",
+            "primaryLocationLineHash": "2e79ce4aea16bf666ed112a573da038e40821428e0268d8b882ae39489646187:1"
           },
           "fingerprints": {
-            "glog-fp-ruleFileCode/v1": "4e8f08057241620709d10939daa12ba099611008bc2d1d11a61a066b11823537"
+            "glog-fp-ruleFileCode/v1": "e2b001e64d1b056ace2618c8c4ceeebdf76f0dd7d6284314093218ed08c23eef"
           },
           "properties": {
-            "glog-source-rule-id": "CVE-2026-133949/pkg:pypi/pip@25.1.1"
+            "glog-source-rule-id": "CVE-2026-133949/pkg:pypi/pip@25.0.1"
           }
         },
         {
-          "ruleId": "CVE-2026-3219/pkg:pypi/pip@25.1.1",
+          "ruleId": "CVE-2026-3219/pkg:pypi/pip@25.0.1",
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "CVE-2026-3219 in pkg:pypi/pip@25.1.1: pip has an interpretation conflict due to handling both concatenated tar and ZIP files as ZIP files. Update to version 26.1 to resolve CVE-2026-3219 or update to version 26.2.0 to resolve additional vulnerabilities for this package.",
-            "markdown": "- Description: pip has an interpretation conflict due to handling both concatenated tar and ZIP files as ZIP files\n- Advisory:\n  - Vulnerability: `CVE-2026-3219`\n  - Component: `pkg:pypi/pip@25.1.1`\n- Mitigation: Update to version 26.1 to resolve CVE-2026-3219 or update to version 26.2.0 to resolve additional vulnerabilities for this package."
+            "text": "CVE-2026-3219 in pkg:pypi/pip@25.0.1: pip has an interpretation conflict due to handling both concatenated tar and ZIP files as ZIP files. Update to version 26.1 to resolve CVE-2026-3219 or update to version 26.2.0 to resolve additional vulnerabilities for this package.",
+            "markdown": "- Description: pip has an interpretation conflict due to handling both concatenated tar and ZIP files as ZIP files\n- Advisory:\n  - Vulnerability: `CVE-2026-3219`\n  - Component: `pkg:pypi/pip@25.0.1`\n- Mitigation: Update to version 26.1 to resolve CVE-2026-3219 or update to version 26.2.0 to resolve additional vulnerabilities for this package."
           },
           "locations": [
             {
@@ -5316,36 +5316,36 @@
                 "region": {
                   "startLine": 1,
                   "snippet": {
-                    "text": "Vulnerability CVE-2026-3219 in CVE-2026-3219/pkg:pypi/pip@25.1.1"
+                    "text": "Vulnerability CVE-2026-3219 in CVE-2026-3219/pkg:pypi/pip@25.0.1"
                   },
                   "sourceLanguage": "oss"
                 }
               },
               "message": {
-                "text": "Vulnerability CVE-2026-3219 in CVE-2026-3219/pkg:pypi/pip@25.1.1"
+                "text": "Vulnerability CVE-2026-3219 in CVE-2026-3219/pkg:pypi/pip@25.0.1"
               }
             }
           ],
           "partialFingerprints": {
-            "primaryLocationLineHash/v1": "88b0a3b79def327a3b29898da3f829e11eda456ea42440d6624fef96228e134a:1",
-            "glog-pfp-ruleFileLineCode/v1": "a78e5ef310947b78ecd0f538c8e51a769620cad3b406861ec37dc8441d8f741a",
-            "glog-pfp-ruleFileCode/v1": "5fe9701e3c7feaac26bd58ea578f3c042ab779135e30d8d2cc363de20f379d95",
-            "primaryLocationLineHash": "88b0a3b79def327a3b29898da3f829e11eda456ea42440d6624fef96228e134a:1"
+            "primaryLocationLineHash/v1": "a9e2a09f709124ac331648573322a86ab09c06a198afa913d85643babeff3757:1",
+            "glog-pfp-ruleFileLineCode/v1": "014c1ae2f5fb5ed86647b3d1d595daeaaa5f2d1e9a2adf5e2465266273e78c5f",
+            "glog-pfp-ruleFileCode/v1": "2187c59f24d503d1c4953abf76fc9faa9fbcb8c36a4a1c188e642848b8c34f11",
+            "primaryLocationLineHash": "a9e2a09f709124ac331648573322a86ab09c06a198afa913d85643babeff3757:1"
           },
           "fingerprints": {
-            "glog-fp-ruleFileCode/v1": "5fe9701e3c7feaac26bd58ea578f3c042ab779135e30d8d2cc363de20f379d95"
+            "glog-fp-ruleFileCode/v1": "2187c59f24d503d1c4953abf76fc9faa9fbcb8c36a4a1c188e642848b8c34f11"
           },
           "properties": {
-            "glog-source-rule-id": "CVE-2026-3219/pkg:pypi/pip@25.1.1"
+            "glog-source-rule-id": "CVE-2026-3219/pkg:pypi/pip@25.0.1"
           }
         },
         {
-          "ruleId": "CVE-2026-6357/pkg:pypi/pip@25.1.1",
+          "ruleId": "CVE-2026-6357/pkg:pypi/pip@25.0.1",
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "CVE-2026-6357 in pkg:pypi/pip@25.1.1: pip Vulnerable to Inclusion of Functionality from Untrusted Control Sphere. Update to version 26.1 to resolve CVE-2026-6357 or update to version 26.2.0 to resolve additional vulnerabilities for this package.",
-            "markdown": "- Description: pip Vulnerable to Inclusion of Functionality from Untrusted Control Sphere\n- Advisory:\n  - Vulnerability: `CVE-2026-6357`\n  - Component: `pkg:pypi/pip@25.1.1`\n- Mitigation: Update to version 26.1 to resolve CVE-2026-6357 or update to version 26.2.0 to resolve additional vulnerabilities for this package."
+            "text": "CVE-2026-6357 in pkg:pypi/pip@25.0.1: pip Vulnerable to Inclusion of Functionality from Untrusted Control Sphere. Update to version 26.1 to resolve CVE-2026-6357 or update to version 26.2.0 to resolve additional vulnerabilities for this package.",
+            "markdown": "- Description: pip Vulnerable to Inclusion of Functionality from Untrusted Control Sphere\n- Advisory:\n  - Vulnerability: `CVE-2026-6357`\n  - Component: `pkg:pypi/pip@25.0.1`\n- Mitigation: Update to version 26.1 to resolve CVE-2026-6357 or update to version 26.2.0 to resolve additional vulnerabilities for this package."
           },
           "locations": [
             {
@@ -5357,36 +5357,36 @@
                 "region": {
                   "startLine": 1,
                   "snippet": {
-                    "text": "Vulnerability CVE-2026-6357 in CVE-2026-6357/pkg:pypi/pip@25.1.1"
+                    "text": "Vulnerability CVE-2026-6357 in CVE-2026-6357/pkg:pypi/pip@25.0.1"
                   },
                   "sourceLanguage": "oss"
                 }
               },
               "message": {
-                "text": "Vulnerability CVE-2026-6357 in CVE-2026-6357/pkg:pypi/pip@25.1.1"
+                "text": "Vulnerability CVE-2026-6357 in CVE-2026-6357/pkg:pypi/pip@25.0.1"
               }
             }
           ],
           "partialFingerprints": {
-            "primaryLocationLineHash/v1": "444bb9114fc13f3dc176bac74e878cde87d7a1cf72490a9c19dbb550d906178a:1",
-            "glog-pfp-ruleFileLineCode/v1": "29c5b396c2ff06a3c33607bdf6e87a2ba0e7cce5a447e5a90a387a0569f18ac7",
-            "glog-pfp-ruleFileCode/v1": "3b9b858678b3430f8d886f3fbf707bb1e08ea79fd76f78ba5f17ae312568a39e",
-            "primaryLocationLineHash": "444bb9114fc13f3dc176bac74e878cde87d7a1cf72490a9c19dbb550d906178a:1"
+            "primaryLocationLineHash/v1": "9d75ee7e257a7ae6eef517b4dafcd412a132e4f58a902a05d765b105561e4d7d:1",
+            "glog-pfp-ruleFileLineCode/v1": "9e2e239bdb0bf444ebf71718966cccd3030de31115b9b47273bbc3506f75a7b0",
+            "glog-pfp-ruleFileCode/v1": "21c31393ef9107a6d5a202df279c8b36c97ca60b181e383f047417fb10c1f9a9",
+            "primaryLocationLineHash": "9d75ee7e257a7ae6eef517b4dafcd412a132e4f58a902a05d765b105561e4d7d:1"
           },
           "fingerprints": {
-            "glog-fp-ruleFileCode/v1": "3b9b858678b3430f8d886f3fbf707bb1e08ea79fd76f78ba5f17ae312568a39e"
+            "glog-fp-ruleFileCode/v1": "21c31393ef9107a6d5a202df279c8b36c97ca60b181e383f047417fb10c1f9a9"
           },
           "properties": {
-            "glog-source-rule-id": "CVE-2026-6357/pkg:pypi/pip@25.1.1"
+            "glog-source-rule-id": "CVE-2026-6357/pkg:pypi/pip@25.0.1"
           }
         },
         {
-          "ruleId": "CVE-2026-8643/pkg:pypi/pip@25.1.1",
+          "ruleId": "CVE-2026-8643/pkg:pypi/pip@25.0.1",
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "CVE-2026-8643 in pkg:pypi/pip@25.1.1: pip: Path traversal in console_scripts/gui_scripts entry point names allows installing scripts outside of target directory. Update to version 26.1.2 to resolve CVE-2026-8643 or update to version 26.2.0 to resolve additional vulnerabilities for this package.",
-            "markdown": "- Description: pip: Path traversal in console_scripts/gui_scripts entry point names allows installing scripts outside of target directory\n- Advisory:\n  - Vulnerability: `CVE-2026-8643`\n  - Component: `pkg:pypi/pip@25.1.1`\n- Mitigation: Update to version 26.1.2 to resolve CVE-2026-8643 or update to version 26.2.0 to resolve additional vulnerabilities for this package."
+            "text": "CVE-2026-8643 in pkg:pypi/pip@25.0.1: pip: Path traversal in console_scripts/gui_scripts entry point names allows installing scripts outside of target directory. Update to version 26.1.2 to resolve CVE-2026-8643 or update to version 26.2.0 to resolve additional vulnerabilities for this package.",
+            "markdown": "- Description: pip: Path traversal in console_scripts/gui_scripts entry point names allows installing scripts outside of target directory\n- Advisory:\n  - Vulnerability: `CVE-2026-8643`\n  - Component: `pkg:pypi/pip@25.0.1`\n- Mitigation: Update to version 26.1.2 to resolve CVE-2026-8643 or update to version 26.2.0 to resolve additional vulnerabilities for this package."
           },
           "locations": [
             {
@@ -5398,27 +5398,27 @@
                 "region": {
                   "startLine": 1,
                   "snippet": {
-                    "text": "Vulnerability CVE-2026-8643 in CVE-2026-8643/pkg:pypi/pip@25.1.1"
+                    "text": "Vulnerability CVE-2026-8643 in CVE-2026-8643/pkg:pypi/pip@25.0.1"
                   },
                   "sourceLanguage": "oss"
                 }
               },
               "message": {
-                "text": "Vulnerability CVE-2026-8643 in CVE-2026-8643/pkg:pypi/pip@25.1.1"
+                "text": "Vulnerability CVE-2026-8643 in CVE-2026-8643/pkg:pypi/pip@25.0.1"
               }
             }
           ],
           "partialFingerprints": {
-            "primaryLocationLineHash/v1": "2a4ae9d9ead5023bc9bddaa0a5a19252f3571239824295be55d59f1faeda8279:1",
-            "glog-pfp-ruleFileLineCode/v1": "68e6c142fd8127bb9ec667fa1b603674b93bd6effc9c0c34c9187897802609ae",
-            "glog-pfp-ruleFileCode/v1": "ee1670c9e9c7f5efa6c2147bc0e8b3856f92756bf7ce4d8cfad3ca9bceb60283",
-            "primaryLocationLineHash": "2a4ae9d9ead5023bc9bddaa0a5a19252f3571239824295be55d59f1faeda8279:1"
+            "primaryLocationLineHash/v1": "54c404a6d699075e75a0e8b11071e851c16ab4d7aa51f68861727d6aaaaad6b6:1",
+            "glog-pfp-ruleFileLineCode/v1": "a02c356318e321584be0f36b3dbd85b38af4ddfef2e4647f2996043d37ca6dde",
+            "glog-pfp-ruleFileCode/v1": "6f868d0823f590bb310dfbb62ba575e3e924aa2a81501f2188a6e92d5d88d717",
+            "primaryLocationLineHash": "54c404a6d699075e75a0e8b11071e851c16ab4d7aa51f68861727d6aaaaad6b6:1"
           },
           "fingerprints": {
-            "glog-fp-ruleFileCode/v1": "ee1670c9e9c7f5efa6c2147bc0e8b3856f92756bf7ce4d8cfad3ca9bceb60283"
+            "glog-fp-ruleFileCode/v1": "6f868d0823f590bb310dfbb62ba575e3e924aa2a81501f2188a6e92d5d88d717"
           },
           "properties": {
-            "glog-source-rule-id": "CVE-2026-8643/pkg:pypi/pip@25.1.1"
+            "glog-source-rule-id": "CVE-2026-8643/pkg:pypi/pip@25.0.1"
           }
         },
         {
