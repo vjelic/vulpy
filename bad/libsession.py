@@ -1,10 +1,12 @@
-import json
-import base64
+from itsdangerous import URLSafeTimedSerializer
+
+serializer = URLSafeTimedSerializer('vulpy-session')
+ttl = 7200 # seconds
 
 
 def create(response, username):
-    session = base64.b64encode(json.dumps({'username': username}).encode())
-    response.set_cookie('vulpy_session', session)
+    session = serializer.dumps({'username': username})
+    response.set_cookie('vulpy_session', session, secure=True, httponly=True, samesite='Lax')
     return response
 
 
@@ -15,9 +17,7 @@ def load(request):
 
     try:
         if cookie:
-            decoded = base64.b64decode(cookie.encode())
-            if decoded:
-                session = json.loads(base64.b64decode(cookie))
+            session = serializer.loads(cookie, max_age=ttl)
     except Exception:
         pass
 
