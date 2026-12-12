@@ -179,8 +179,7 @@ jobs:
           } > /tmp/glog-pr-body.md
           gh pr create --base "$GITHUB_REF_NAME" --head "$BR" \
             --title "Glog.AI security remediation ($GITHUB_REF_NAME)" \
-            --body-file /tmp/glog-pr-body.md \
-            --json number --jq .number > /tmp/glog-pr-number
+            --body-file /tmp/glog-pr-body.md
           # ---- link the SARIF issues this PR fixes -------------------------
           # Issues (created by the action's issue step, keyed by
           # glog-fingerprint) and this PR (keyed by the same fingerprints via
@@ -189,11 +188,13 @@ jobs:
           # pointing at the PR; gate-reverted attempts get an honest
           # "attempted, still needs a human" comment. One comment per run per
           # issue (glog-run marker), capped so a large pass cannot flood.
-          PRN=$(cat /tmp/glog-pr-number)
+          PRN=$(gh pr view --json number --jq .number 2>/dev/null || true)
           python3 - "$PRN" <<'PY'
           import json, os, re, subprocess, sys
 
           prn = sys.argv[1].strip()
+          if not prn:
+              sys.exit(0)
           run = os.environ.get("GITHUB_RUN_ID", "")
 
           def readset(path):
