@@ -46,6 +46,10 @@ jobs:
           # Bigger per-agent fix calls: fewer serial round-trips on large
           # files (default 4); the verification gate still owns quality.
           GLOG_REMEDIATION_CHUNK_SIZE: '6'
+          # Pipelined fix pass: N agent sessions on isolated tree copies run
+          # concurrently while the verification gate stays serial on the real
+          # tree (main thread is the only writer). The dominant time sink.
+          GLOG_REMEDIATION_FIX_CONCURRENCY: '4'
         with:
           client: 'test'
           env: 'dev'
