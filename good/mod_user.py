@@ -1,10 +1,18 @@
 import sqlite3
+import hmac
+import secrets
+import time
+from collections import defaultdict, deque
 from flask import Blueprint, render_template, redirect, request, g, session, make_response, flash
 import libuser
 import libsession
 import libmfa
 
 mod_user = Blueprint('mod_user', __name__, template_folder='templates')
+
+login_attempts = defaultdict(deque)
+LOGIN_ATTEMPT_WINDOW = 60
+LOGIN_ATTEMPT_LIMIT = 5
 
 
 @mod_user.route('/login', methods=['GET', 'POST'])
@@ -14,9 +22,20 @@ def do_login():
 
     if request.method == 'POST':
 
+        now = time.time()
+        attempts = login_attempts[request.remote_addr]
+        while attempts and now - attempts[0] > LOGIN_ATTEMPT_WINDOW:
+            attempts.popleft()
+
+        if len(attempts) >= LOGIN_ATTEMPT_LIMIT:
+            flash("Too many login attempts, please try again later")
+            return render_template('user.login.mfa.html')
+
         username = request.form.get('username')
         password = request.form.get('password')
         otp = request.form.get('otp')
+
+        attempts.append(now)
 
         username = libuser.login(username, password)
 
@@ -43,6 +62,11 @@ def do_create():
 
     if request.method == 'POST':
 
+        expected_token = session.get('csrf_token')
+        if not expected_token or not hmac.compare_digest(expected_token, request.form.get('csrf_token', '')):
+            flash("Invalid or missing CSRF token")
+            return redirect('/user/create')
+
         username = request.form.get('username')
         password = request.form.get('password')
         email = request.form.get('password')
@@ -52,12 +76,20 @@ def do_create():
         if session['username']:
             return redirect('/')
 
-    return render_template('user.create.html')
+    if not session.get('csrf_token'):
+        session['csrf_token'] = secrets.token_hex(32)
+
+    return render_template('user.create.html', csrf_token=session['csrf_token'])
 
 
 @mod_user.route('/chpasswd', methods=['GET'])
 def do_chpasswd_get():
-    return render_template('user.chpasswd.html')
+    if not session.get('csrf_token'):
+        session['csrf_token'] = secrets.token_hex(32)
+    hidden = '<input type="hidden" name="csrf_token" value="{}">'.format(session['csrf_token'])
+    response = make_response(render_template('user.chpasswd.html'))
+    response.set_data(response.get_data(as_text=True).replace('<form method="POST"', '<form method="POST">' + hidden, 1))
+    return response
 
 
 @mod_user.route('/chpasswd', methods=['POST'])
@@ -65,6 +97,11 @@ def do_chpasswd_post():
 
     if 'username' not in g.session:
         return redirect('/')
+
+    expected_token = session.get('csrf_token')
+    if not expected_token or not hmac.compare_digest(expected_token, request.form.get('csrf_token', '')):
+        flash("Invalid or missing CSRF token")
+        return redirect('/user/login')
 
     current_password = request.form.get('current_password')
     new_password = request.form.get('new_password')
