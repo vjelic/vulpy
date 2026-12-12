@@ -49,7 +49,7 @@ jobs:
           # Pipelined fix pass: N agent sessions on isolated tree copies run
           # concurrently while the verification gate stays serial on the real
           # tree (main thread is the only writer). The dominant time sink.
-          GLOG_REMEDIATION_FIX_CONCURRENCY: '4'
+          GLOG_REMEDIATION_FIX_CONCURRENCY: '1'
         with:
           client: 'test'
           env: 'dev'
