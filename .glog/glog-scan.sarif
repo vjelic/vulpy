@@ -4237,7 +4237,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "generic-api-key has detected secret for file good/libsession.py at commit 24a668e6f8b896bbb79331ce431d6bbb527af192."
+            "text": "generic-api-key has detected secret for file good/libsession.py at commit 84697ee0802150c70e89c330e8c023edb1d36593."
           },
           "locations": [
             {
@@ -4259,10 +4259,10 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-12T13:24:03Z",
-            "commitMessage": "Pipelined fix pass: GLOG_REMEDIATION_FIX_CONCURRENCY=4",
+            "date": "2026-12-12T15:50:50Z",
+            "commitMessage": "Pipelined fix pass v2 (worker server pool): FIX_CONCURRENCY=4",
             "author": "glog-bot",
-            "commitSha": "24a668e6f8b896bbb79331ce431d6bbb527af192",
+            "commitSha": "84697ee0802150c70e89c330e8c023edb1d36593",
             "email": "glog-bot@glog.ai"
           },
           "properties": {
