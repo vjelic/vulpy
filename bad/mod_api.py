@@ -1,3 +1,6 @@
+import time
+from collections import defaultdict, deque
+
 from flask import Blueprint, render_template, redirect, request, g, session, make_response, flash, jsonify
 import libuser
 import libsession
@@ -27,6 +30,11 @@ post_schema = {
 }
 
 
+key_attempts = defaultdict(deque)
+KEY_ATTEMPT_WINDOW = 60
+KEY_ATTEMPT_LIMIT = 5
+
+
 @mod_api.route('/key', methods=['POST'])
 def do_key_create():
     data = request.get_json()
@@ -35,6 +43,16 @@ def do_key_create():
         validate(data, key_schema)
     except ValidationError:
         return jsonify({'error': 'invalid schema', 'schema': key_schema}), 400
+
+    now = time.time()
+    attempts = key_attempts[request.remote_addr]
+    while attempts and now - attempts[0] > KEY_ATTEMPT_WINDOW:
+        attempts.popleft()
+
+    if len(attempts) >= KEY_ATTEMPT_LIMIT:
+        return jsonify({'error': 'too many login attempts'}), 429
+
+    attempts.append(now)
 
     key = libapi.keygen(data['username'], data['password'])
 
