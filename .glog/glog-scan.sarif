@@ -4237,7 +4237,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "generic-api-key has detected secret for file good/libsession.py at commit 33e1555a5159535a8c9b1907a5ddbc1db5f740a8."
+            "text": "generic-api-key has detected secret for file good/libsession.py at commit 87f460504d42cf5fd4687bb89c0127f236fe062f."
           },
           "locations": [
             {
@@ -4259,10 +4259,10 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-12T02:35:34Z",
-            "commitMessage": "gh pr create has no --json: resolve PR number via gh pr view",
+            "date": "2026-12-12T08:40:09Z",
+            "commitMessage": "Move remediation PR creation into glog-action (create-pr input); triage concurrency 12",
             "author": "glog-bot",
-            "commitSha": "33e1555a5159535a8c9b1907a5ddbc1db5f740a8",
+            "commitSha": "87f460504d42cf5fd4687bb89c0127f236fe062f",
             "email": "glog-bot@glog.ai"
           },
           "properties": {
