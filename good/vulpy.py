@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 
+import os
+
 from pathlib import Path
 
 from flask import Flask, g, redirect, request
@@ -50,5 +52,5 @@ def add_csp_headers(response):
         response.headers['Content-Security-Policy'] = csp
     return response
 
-app.run(debug=True, host='127.0.1.1', port=5001, extra_files='csp.txt')
+app.run(debug=os.getenv('FLASK_DEBUG', '0') == '1', host='127.0.1.1', port=5001, extra_files='csp.txt')
 
