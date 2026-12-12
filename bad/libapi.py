@@ -1,8 +1,26 @@
 import libuser
-import random
 import hashlib
+import re
+import secrets
+import tempfile
 
 from pathlib import Path
+
+SAFE_NAME = re.compile(r'\A[A-Za-z0-9_-]+\Z')
+
+
+def _validate_name(name):
+    if not isinstance(name, str) or not SAFE_NAME.match(name):
+        return None
+    return name
+
+
+def _within_tmp(path):
+    tmpdir = Path(tempfile.gettempdir()).resolve()
+    try:
+        return tmpdir in path.resolve().parents
+    except OSError:
+        return False
 
 
 def keygen(username, password=None):
@@ -11,15 +29,21 @@ def keygen(username, password=None):
         if not libuser.login(username, password):
             return None
 
-    key = hashlib.sha256(str(random.getrandbits(2048)).encode()).hexdigest()
+    key = secrets.token_hex(32)
 
-    for f in Path('/tmp/').glob('vulpy.apikey.' + username + '.*'):
+    safe_username = _validate_name(username)
+    if safe_username is None:
+        return None
+
+    for f in Path('/tmp/').glob('vulpy.apikey.' + safe_username + '.*'):
+        if not _within_tmp(f):
+            continue
         print('removing', f)
         f.unlink()
 
-    keyfile = '/tmp/vulpy.apikey.{}.{}'.format(username, key)
+    keyfile = Path('/tmp/') / 'vulpy.apikey.{}.{}'.format(safe_username, key)
 
-    Path(keyfile).touch()
+    keyfile.touch(mode=0o600)
 
     return key
 
@@ -30,7 +54,12 @@ def authenticate(request):
 
     key = request.headers['X-APIKEY']
 
+    if _validate_name(key) is None:
+        return None
+
     for f in Path('/tmp/').glob('vulpy.apikey.*.' + key):
+        if not _within_tmp(f):
+            continue
         return f.name.split('.')[2]
 
     return None
