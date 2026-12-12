@@ -1,4 +1,6 @@
 import sqlite3
+import hashlib
+import secrets
 from flask import Blueprint, render_template, redirect, request, g, session, make_response, flash
 import libuser
 import libsession
@@ -10,6 +12,14 @@ from io import BytesIO
 
 
 mod_mfa = Blueprint('mod_mfa', __name__, template_folder='templates')
+
+csrf_tokens = {}
+
+
+@mod_mfa.before_request
+def set_csrf_sid():
+    sid = session.get('vulpy_session') or request.cookies.get('vulpy_session') or ''
+    g.csrf_sid = hashlib.sha256(sid.encode()).hexdigest()
 
 
 @mod_mfa.route('/', methods=['GET'])
@@ -30,7 +40,10 @@ def do_mfa_view():
         img.save(buffered, format="PNG")
         img_str = base64.b64encode(buffered.getvalue()).decode()
 
-        return render_template('mfa.enable.html', secret_url=secret_url, img_str=img_str)
+        csrf_token = secrets.token_hex(32)
+        csrf_tokens[g.csrf_sid] = csrf_token
+
+        return render_template('mfa.enable.html', secret_url=secret_url, img_str=img_str, csrf_token=csrf_token)
 
 
 @mod_mfa.route('/', methods=['POST'])
@@ -40,6 +53,10 @@ def do_mfa_enable():
         return redirect('/user/login')
 
     secret = libmfa.mfa_get_secret(g.session['username'])
+
+    if request.form.get('csrf_token') != csrf_tokens.pop(g.csrf_sid, None):
+        flash("Invalid or missing CSRF token")
+        return redirect('/mfa/')
 
     otp = request.form.get('otp')
 
