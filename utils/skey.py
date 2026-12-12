@@ -3,7 +3,7 @@ import random
 #import secrets # needs python 3.6
 
 OTPNUM = 50
-ALGORITHM = 'sha1'
+ALGORITHM = 'sha256'
 
 #key = secrets.token_bytes(2048) # needs python 3.6
 key = str(random.getrandbits(2048)).encode()
