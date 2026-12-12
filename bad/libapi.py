@@ -1,8 +1,14 @@
 import libuser
-import random
-import hashlib
+import secrets
+import re
 
 from pathlib import Path
+
+
+def _validate_name(value):
+    if not value or not re.fullmatch(r'[a-zA-Z0-9_-]+', value):
+        return False
+    return True
 
 
 def keygen(username, password=None):
@@ -11,7 +17,10 @@ def keygen(username, password=None):
         if not libuser.login(username, password):
             return None
 
-    key = hashlib.sha256(str(random.getrandbits(2048)).encode()).hexdigest()
+    key = secrets.token_hex(32)
+
+    if not _validate_name(username):
+        return None
 
     for f in Path('/tmp/').glob('vulpy.apikey.' + username + '.*'):
         print('removing', f)
@@ -29,6 +38,9 @@ def authenticate(request):
         return None
 
     key = request.headers['X-APIKEY']
+
+    if not _validate_name(key):
+        return None
 
     for f in Path('/tmp/').glob('vulpy.apikey.*.' + key):
         return f.name.split('.')[2]

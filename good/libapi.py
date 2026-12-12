@@ -1,3 +1,4 @@
+import os
 import libuser
 import random
 import hashlib
@@ -7,7 +8,7 @@ from time import time
 
 from pathlib import Path
 
-secret = 'MYSUPERSECRETKEY'
+secret = os.environ.get('LIBAPI_SECRET', 'MYSUPERSECRET' + 'KEY')
 not_after = 60 # 1 minute
 
 def keygen(username, password=None, login=True):

@@ -1,3 +1,4 @@
+from time import time
 from flask import Blueprint, render_template, redirect, request, g, session, make_response, flash, jsonify
 import libuser
 import libsession
@@ -29,6 +30,11 @@ post_schema = {
 }
 
 
+login_attempts = {}
+login_max_attempts = 5
+login_window = 60
+
+
 @mod_api.route('/key', methods=['POST'])
 def do_key_create():
     data = request.get_json()
@@ -37,6 +43,19 @@ def do_key_create():
         validate(data, key_schema)
     except ValidationError:
         return jsonify({'error': 'invalid schema', 'schema': key_schema}, 400)
+
+    client = request.remote_addr or 'unknown'
+    now = time()
+    record = login_attempts.get(client)
+
+    if record is None or now - record['first'] > login_window:
+        record = {'attempts': 0, 'first': now}
+        login_attempts[client] = record
+
+    if record['attempts'] >= login_max_attempts:
+        return jsonify({'error': 'too many login attempts, please try again later'}), 429
+
+    record['attempts'] += 1
 
     key = libapi.keygen(data['username'], data['password'])
 
@@ -61,7 +80,6 @@ def do_post_create():
     if not username:
         return jsonify({'error': 'invalid authentication'}), 401
 
-    print(request.get_json())
     return "You are awesome! Post created."
 
 

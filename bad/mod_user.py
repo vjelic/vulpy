@@ -1,9 +1,14 @@
+from time import sleep
+
 from flask import Blueprint, render_template, redirect, request, g, session, make_response, flash
 import libmfa
 import libuser
 import libsession
 
 mod_user = Blueprint('mod_user', __name__, template_folder='templates')
+
+LOGIN_MAX_FAILURES = 5
+LOGIN_DELAY_SECONDS = 2
 
 
 @mod_user.route('/login', methods=['GET', 'POST'])
@@ -17,16 +22,28 @@ def do_login():
         password = request.form.get('password')
         otp = request.form.get('otp')
 
-        username = libuser.login(username, password)
+        def register_failure():
+            if username:
+                libuser.login_failed(username)
+                if libuser.login_failures(username) >= LOGIN_MAX_FAILURES:
+                    sleep(LOGIN_DELAY_SECONDS)
 
-        if not username:
+        logged_in = libuser.login(username, password)
+
+        if not logged_in:
+            register_failure()
             flash("Invalid user or password");
             return render_template('user.login.mfa.html')
 
+        username = logged_in
+
         if libmfa.mfa_is_enabled(username):
             if not libmfa.mfa_validate(username, otp):
+                register_failure()
                 flash("Invalid OTP");
                 return render_template('user.login.mfa.html')
+
+        libuser.login_succeeded(username)
 
         response = make_response(redirect('/'))
         response = libsession.create(response=response, username=username)

@@ -1,10 +1,15 @@
 import sqlite3
+from time import time
 from flask import Blueprint, render_template, redirect, request, g, session, make_response, flash
 import libuser
 import libsession
 import libmfa
 
 mod_user = Blueprint('mod_user', __name__, template_folder='templates')
+
+login_attempts = {}
+login_max_attempts = 5
+login_window = 60
 
 
 @mod_user.route('/login', methods=['GET', 'POST'])
@@ -18,6 +23,20 @@ def do_login():
         password = request.form.get('password')
         otp = request.form.get('otp')
 
+        client = username or request.remote_addr or 'unknown'
+        now = time()
+        record = login_attempts.get(client)
+
+        if record is None or now - record['first'] > login_window:
+            record = {'attempts': 0, 'first': now}
+            login_attempts[client] = record
+
+        if record['attempts'] >= login_max_attempts:
+            flash("Too many login attempts, please try again later")
+            return render_template('user.login.mfa.html')
+
+        record['attempts'] += 1
+
         username = libuser.login(username, password)
 
         if not username:
@@ -28,6 +47,8 @@ def do_login():
             if not libmfa.mfa_validate(username, otp):
                 flash("Invalid OTP");
                 return render_template('user.login.mfa.html')
+
+        login_attempts.pop(client, None)
 
         response = make_response(redirect('/'))
         response = libsession.create(request=request, response=response, username=username)
@@ -47,9 +68,24 @@ def do_create():
         password = request.form.get('password')
         email = request.form.get('password')
 
+        client = username or request.remote_addr or 'unknown'
+        now = time()
+        record = login_attempts.get(client)
+
+        if record is None or now - record['first'] > login_window:
+            record = {'attempts': 0, 'first': now}
+            login_attempts[client] = record
+
+        if record['attempts'] >= login_max_attempts:
+            flash("Too many login attempts, please try again later")
+            return render_template('user.create.html')
+
+        record['attempts'] += 1
+
         session['username'] = libuser.login(username, password)
 
         if session['username']:
+            login_attempts.pop(client, None)
             return redirect('/')
 
     return render_template('user.create.html')
