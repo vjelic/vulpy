@@ -25,6 +25,13 @@ jobs:
           sudo rm -rf /usr/local/lib/android /opt/ghc /opt/hostedtoolcache
           sudo docker image prune -af >/dev/null || true
 
+      - name: Set up Python (with pip wheel cache)
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: requirements.txt
+
       - name: Install dependencies (in-tree, for VEX reachability)
         run: |
           python3 -m venv .venv
@@ -36,6 +43,9 @@ jobs:
           # Fixing every finding means many triage calls; the fix phase is
           # deliberately serial, so widen the (safe, read-only) triage pool.
           GLOG_REMEDIATION_CONCURRENCY: '8'
+          # Bigger per-agent fix calls: fewer serial round-trips on large
+          # files (default 4); the verification gate still owns quality.
+          GLOG_REMEDIATION_CHUNK_SIZE: '6'
         with:
           client: 'test'
           env: 'dev'
@@ -97,6 +107,7 @@ jobs:
               lines = open('.glog/glog-ai-remediation-progress.jsonl').read().splitlines()
           except Exception:
               sys.exit(0)
+          fixed_fps, reverted_fps = set(), set()
           for line in lines:
               line = line.strip()
               if not line:
@@ -105,17 +116,24 @@ jobs:
                   e = json.loads(line)
               except Exception:
                   continue
-              if e.get('status') not in ('applied', 'fixed', 'ok'):
-                  continue
-              f = e.get('file')
-              if not f or not os.path.isfile(f):
-                  continue
+              status = e.get('status')
               outs = e.get('finding_outcomes') or {}
               ids = [i for i, st in outs.items() if st in ('applied', 'fixed', 'ok')] or list(e.get('identities') or [])
-              texts = [msgs[i] for i in ids if i in msgs]
-              label = texts[0] if texts else ('security fixes in ' + f)
-              extra = '' if len(texts) < 2 else ' (+%d more)' % (len(texts) - 1)
-              print('%s\t%s%s' % (f, label, extra))
+              if status in ('applied', 'fixed', 'ok'):
+                  fixed_fps.update(ids)
+                  f = e.get('file')
+                  if not f or not os.path.isfile(f):
+                      continue
+                  texts = [msgs[i] for i in ids if i in msgs]
+                  label = texts[0] if texts else ('security fixes in ' + f)
+                  extra = '' if len(texts) < 2 else ' (+%d more)' % (len(texts) - 1)
+                  print('%s\t%s%s' % (f, label, extra))
+              elif status == 'reverted':
+                  reverted_fps.update(e.get('identities') or [])
+          with open('/tmp/glog-fixed-fps.txt', 'w') as fh:
+              fh.write('\n'.join(sorted(fixed_fps)))
+          with open('/tmp/glog-reverted-fps.txt', 'w') as fh:
+              fh.write('\n'.join(sorted(reverted_fps)))
           PY
           )
           while IFS=$'\t' read -r f ms; do
@@ -161,7 +179,75 @@ jobs:
           } > /tmp/glog-pr-body.md
           gh pr create --base "$GITHUB_REF_NAME" --head "$BR" \
             --title "Glog.AI security remediation ($GITHUB_REF_NAME)" \
-            --body-file /tmp/glog-pr-body.md
+            --body-file /tmp/glog-pr-body.md \
+            --json number --jq .number > /tmp/glog-pr-number
+          # ---- link the SARIF issues this PR fixes -------------------------
+          # Issues (created by the action's issue step, keyed by
+          # glog-fingerprint) and this PR (keyed by the same fingerprints via
+          # the remediation progress log) join on that fingerprint: fixed
+          # findings get a Closes line (merge auto-closes them) and a comment
+          # pointing at the PR; gate-reverted attempts get an honest
+          # "attempted, still needs a human" comment. One comment per run per
+          # issue (glog-run marker), capped so a large pass cannot flood.
+          PRN=$(cat /tmp/glog-pr-number)
+          python3 - "$PRN" <<'PY'
+          import json, os, re, subprocess, sys
+
+          prn = sys.argv[1].strip()
+          run = os.environ.get("GITHUB_RUN_ID", "")
+
+          def readset(path):
+              try:
+                  return {l.strip() for l in open(path) if l.strip()}
+              except OSError:
+                  return set()
+
+          fixed = readset("/tmp/glog-fixed-fps.txt")
+          reverted = readset("/tmp/glog-reverted-fps.txt")
+          if not (fixed or reverted):
+              sys.exit(0)
+
+          def gh(*args, **kw):
+              return subprocess.run(["gh", *args], capture_output=True, text=True, **kw)
+
+          out = gh("issue", "list", "--label", "sarif", "--state", "open",
+                   "--json", "number,body", "--limit", "300")
+          try:
+              issues = json.loads(out.stdout or "[]")
+          except ValueError:
+              sys.exit(0)
+          marker = re.compile(r"glog-fingerprint:\s*([^\s]+)")
+
+          def comment(n, body):
+              seen = gh("issue", "view", str(n), "--json", "comments",
+                        "--jq", ".comments[].body")
+              if f"glog-run: {run}" in (seen.stdout or ""):
+                  return  # this run already spoke on the issue
+              gh("issue", "comment", str(n), "--body", body)
+
+          closes, reverted_note = [], 0
+          for issue in issues:
+              m = marker.search(issue.get("body") or "")
+              if not m:
+                  continue
+              fp, n = m.group(1), issue["number"]
+              if fp in fixed and len(closes) < 150:
+                  closes.append(n)
+                  comment(n, f"glog-run: {run}\n\nGlog.AI produced a gate-verified "
+                            f"fix in #{prn}; merging that pull request closes this issue.")
+              elif fp in reverted and reverted_note < 25:
+                  reverted_note += 1
+                  comment(n, f"glog-run: {run}\n\nGlog.AI attempted an automated fix "
+                            f"for this finding (run {run}) but the change failed the "
+                            "verification gate and was reverted; the issue stays open "
+                            "for a manual fix.")
+          if closes:
+              with open("/tmp/glog-pr-body.md", "a") as fh:
+                  fh.write("\n## Linked issues\n\n")
+                  for n in closes:
+                      fh.write(f"- Closes #{n}\n")
+              gh("pr", "edit", prn, "--body-file", "/tmp/glog-pr-body.md")
+          PY
 
       - uses: actions/upload-artifact@v4
         if: always()
