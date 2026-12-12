@@ -1,4 +1,6 @@
 import sqlite3
+import hmac
+import secrets
 from flask import Blueprint, render_template, redirect, request, g, session, make_response, flash
 import libuser
 import libsession
@@ -30,7 +32,10 @@ def do_mfa_view():
         img.save(buffered, format="PNG")
         img_str = base64.b64encode(buffered.getvalue()).decode()
 
-        return render_template('mfa.enable.html', secret_url=secret_url, img_str=img_str)
+        if not session.get('csrf_token'):
+            session['csrf_token'] = secrets.token_hex(32)
+
+        return render_template('mfa.enable.html', secret_url=secret_url, img_str=img_str, csrf_token=session['csrf_token'])
 
 
 @mod_mfa.route('/', methods=['POST'])
@@ -38,6 +43,11 @@ def do_mfa_enable():
 
     if 'username' not in g.session:
         return redirect('/user/login')
+
+    expected_token = session.get('csrf_token')
+    if not expected_token or not hmac.compare_digest(expected_token, request.form.get('csrf_token', '')):
+        flash("Invalid or missing CSRF token")
+        return redirect('/mfa/')
 
     secret = libmfa.mfa_get_secret(g.session['username'])
 
