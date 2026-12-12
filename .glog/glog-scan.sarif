@@ -4237,7 +4237,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "generic-api-key has detected secret for file good/libsession.py at commit 24a933e64186861fd84b861590d95a539063cd2d."
+            "text": "generic-api-key has detected secret for file good/libsession.py at commit 33e1555a5159535a8c9b1907a5ddbc1db5f740a8."
           },
           "locations": [
             {
@@ -4259,10 +4259,10 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-12T00:49:54Z",
-            "commitMessage": "Link SARIF issues to remediation PRs (Closes + comments via fingerprint join); dep caches; fix chunk size 6",
+            "date": "2026-12-12T02:35:34Z",
+            "commitMessage": "gh pr create has no --json: resolve PR number via gh pr view",
             "author": "glog-bot",
-            "commitSha": "24a933e64186861fd84b861590d95a539063cd2d",
+            "commitSha": "33e1555a5159535a8c9b1907a5ddbc1db5f740a8",
             "email": "glog-bot@glog.ai"
           },
           "properties": {
