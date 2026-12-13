@@ -1,9 +1,21 @@
-from flask import Blueprint, render_template, redirect, request, g, session, make_response, flash
+from collections import defaultdict
+from time import time
+
+from flask import Blueprint, render_template, redirect, request, g, session, make_response, flash, abort
 import libmfa
 import libuser
 import libsession
 
 mod_user = Blueprint('mod_user', __name__, template_folder='templates')
+
+_failed_logins = defaultdict(list)
+
+
+def _login_allowed(key):
+    now = time()
+    attempts = [t for t in _failed_logins[key] if now - t < 60]
+    _failed_logins[key] = attempts
+    return len(attempts) < 5
 
 
 @mod_user.route('/login', methods=['GET', 'POST'])
@@ -13,6 +25,10 @@ def do_login():
 
     if request.method == 'POST':
 
+        if not _login_allowed(request.remote_addr):
+            flash("Too many failed attempts. Try again later")
+            return render_template('user.login.mfa.html')
+
         username = request.form.get('username')
         password = request.form.get('password')
         otp = request.form.get('otp')
@@ -20,14 +36,17 @@ def do_login():
         username = libuser.login(username, password)
 
         if not username:
+            _failed_logins[request.remote_addr].append(time())
             flash("Invalid user or password");
             return render_template('user.login.mfa.html')
 
         if libmfa.mfa_is_enabled(username):
             if not libmfa.mfa_validate(username, otp):
+                _failed_logins[request.remote_addr].append(time())
                 flash("Invalid OTP");
                 return render_template('user.login.mfa.html')
 
+        _failed_logins.pop(request.remote_addr, None)
         response = make_response(redirect('/'))
         response = libsession.create(response=response, username=username)
         return response
@@ -65,6 +84,12 @@ def do_create():
 def do_chpasswd():
 
     if request.method == 'POST':
+
+        origin = request.headers.get('Origin')
+        referer = request.headers.get('Referer')
+        host_url = request.host_url.rstrip('/')
+        if not ((origin or referer) and (origin or referer).startswith(host_url)):
+            abort(403)
 
         password = request.form.get('password')
         password_again = request.form.get('password_again')
