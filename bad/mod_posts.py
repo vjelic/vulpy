@@ -1,4 +1,5 @@
 import sqlite3
+from urllib.parse import urlsplit
 from flask import Blueprint, render_template, redirect, request, g
 
 import libposts
@@ -25,6 +26,10 @@ def do_view(username=None):
 def do_create():
 
     if 'username' not in g.session:
+        return redirect('/user/login')
+
+    origin = request.headers.get('Origin') or request.headers.get('Referer')
+    if not origin or urlsplit(origin).netloc != urlsplit(request.host_url).netloc:
         return redirect('/user/login')
 
     if request.method == 'POST':
