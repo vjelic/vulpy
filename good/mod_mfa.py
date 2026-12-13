@@ -6,6 +6,7 @@ import libmfa
 import pyotp
 import qrcode
 import base64
+import secrets
 from io import BytesIO
 
 
@@ -30,7 +31,10 @@ def do_mfa_view():
         img.save(buffered, format="PNG")
         img_str = base64.b64encode(buffered.getvalue()).decode()
 
-        return render_template('mfa.enable.html', secret_url=secret_url, img_str=img_str)
+        if 'csrf_token' not in session:
+            session['csrf_token'] = secrets.token_hex(32)
+
+        return render_template('mfa.enable.html', secret_url=secret_url, img_str=img_str, csrf_token=session['csrf_token'])
 
 
 @mod_mfa.route('/', methods=['POST'])
@@ -38,6 +42,12 @@ def do_mfa_enable():
 
     if 'username' not in g.session:
         return redirect('/user/login')
+
+    expected_token = session.get('csrf_token')
+    submitted_token = request.form.get('csrf_token', '')
+    if not expected_token or not secrets.compare_digest(submitted_token, expected_token):
+        flash("Invalid or missing CSRF token")
+        return redirect('/mfa/')
 
     secret = libmfa.mfa_get_secret(g.session['username'])
 
