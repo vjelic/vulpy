@@ -1,3 +1,4 @@
+import time
 from flask import Blueprint, render_template, redirect, request, g, session, make_response, flash, jsonify
 import libuser
 import libsession
@@ -12,7 +13,7 @@ key_schema = {
     "type" : "object",
     "required": [ "username", "password" ],
     "properties" : {
-        "username" : {"type" : "string"},
+        "username" : {"type" : "string", "pattern" : "^[a-zA-Z0-9._-]+$"},
         "password" : {"type" : "string"},
     },
 }
@@ -24,7 +25,13 @@ post_schema = {
     "properties" : {
         "text" : {"type" : "string"},
     },
+    "additionalProperties" : False,
 }
+
+keygen_attempts = {}
+
+KEYGEN_MAX_ATTEMPTS = 5
+KEYGEN_TIME_WINDOW = 60
 
 
 @mod_api.route('/key', methods=['POST'])
@@ -35,6 +42,16 @@ def do_key_create():
         validate(data, key_schema)
     except ValidationError:
         return jsonify({'error': 'invalid schema', 'schema': key_schema}), 400
+
+    client_ip = request.remote_addr or 'unknown'
+    now = time.time()
+    record = keygen_attempts.setdefault(client_ip, { 'attempts': 0, 'first_attempt': now })
+    if now - record['first_attempt'] > KEYGEN_TIME_WINDOW:
+        record['attempts'] = 0
+        record['first_attempt'] = now
+    if record['attempts'] >= KEYGEN_MAX_ATTEMPTS:
+        return jsonify({'error': 'too many attempts'}), 429
+    record['attempts'] += 1
 
     key = libapi.keygen(data['username'], data['password'])
 
@@ -59,7 +76,8 @@ def do_post_create():
     if not data['username']:
         return jsonify({'error': 'invalid authentication'}), 401
 
-    data.update(request.get_json())
+    json_payload = request.get_json() or {}
+    data['text'] = json_payload.get('text')
 
     try:
         validate(data, post_schema)

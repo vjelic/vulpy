@@ -38,6 +38,10 @@ def do_mfa_enable():
     if 'username' not in g.session:
         return redirect('/user/login')
 
+    origin = request.headers.get('Origin') or request.headers.get('Referer')
+    if not origin or not origin.startswith(request.host_url):
+        return redirect('/user/login')
+
     secret = libmfa.mfa_get_secret(g.session['username'])
 
     otp = request.form.get('otp')

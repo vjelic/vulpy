@@ -1,4 +1,6 @@
 import sqlite3
+from urllib.parse import urlsplit
+
 from flask import Blueprint, render_template, redirect, request, g
 
 import libposts
@@ -28,6 +30,12 @@ def do_create():
         return redirect('/user/login')
 
     if request.method == 'POST':
+
+        origin = request.headers.get('Origin') or request.headers.get('Referer')
+        origin_parts = urlsplit(origin) if origin else None
+        host_parts = urlsplit(request.host_url)
+        if not origin_parts or (origin_parts.scheme, origin_parts.netloc.lower()) != (host_parts.scheme, host_parts.netloc.lower()):
+            return redirect('/')
 
         username = g.session['username']
         text = request.form.get('text')

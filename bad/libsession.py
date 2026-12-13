@@ -1,10 +1,20 @@
 import json
-import base64
+
+from cryptography.fernet import Fernet
+
+fernet = Fernet('JHtM1wEt1I1J9N_Evjwqr3yYauXIqSxYzFnRhcf0ZG0=')
+ttl = 7200
 
 
 def create(response, username):
-    session = base64.b64encode(json.dumps({'username': username}).encode())
-    response.set_cookie('vulpy_session', session)
+    session = fernet.encrypt(json.dumps({'username': username}).encode())
+    response.set_cookie(
+        'vulpy_session',
+        session,
+        secure=True,
+        httponly=True,
+        samesite='Lax',
+    )
     return response
 
 
@@ -15,9 +25,7 @@ def load(request):
 
     try:
         if cookie:
-            decoded = base64.b64decode(cookie.encode())
-            if decoded:
-                session = json.loads(base64.b64decode(cookie))
+            session = json.loads(fernet.decrypt(cookie.encode(), ttl=ttl))
     except Exception:
         pass
 
@@ -25,6 +33,12 @@ def load(request):
 
 
 def destroy(response):
-    response.set_cookie('vulpy_session', '', expires=0)
+    response.set_cookie(
+        'vulpy_session',
+        '',
+        expires=0,
+        secure=True,
+        httponly=True,
+        samesite='Lax',
+    )
     return response
-
