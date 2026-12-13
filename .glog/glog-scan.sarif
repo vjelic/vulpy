@@ -4237,7 +4237,7 @@
           "kind": "fail",
           "level": "warning",
           "message": {
-            "text": "generic-api-key has detected secret for file good/libsession.py at commit 8e9f8da9cf1119d98cd702f163122dcb7cac7471."
+            "text": "generic-api-key has detected secret for file good/libsession.py at commit 13f55e4a8ba6b852d71f366644ac2a6e73a0f0a1."
           },
           "locations": [
             {
@@ -4259,10 +4259,10 @@
             }
           ],
           "partialFingerprints": {
-            "date": "2026-12-12T16:53:41Z",
-            "commitMessage": "[2026-12-12 16:53:41] Glog.AI assessment",
+            "date": "2026-12-12T22:32:30Z",
+            "commitMessage": "[2026-12-12 22:32:30] Glog.AI assessment",
             "author": "vjelic",
-            "commitSha": "8e9f8da9cf1119d98cd702f163122dcb7cac7471",
+            "commitSha": "13f55e4a8ba6b852d71f366644ac2a6e73a0f0a1",
             "email": "8202788+vjelic@users.noreply.github.com"
           },
           "properties": {
